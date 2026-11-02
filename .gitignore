@@ -1,0 +1,28 @@
+# Build
+build/
+build-*/
+cmake-build-*/
+compile_commands.json
+
+# Datasets (fetch with `make data`)
+data/
+
+# Raw run output is large; summaries and plots are committed
+results/**/raw/
+
+# Papers are shared separately, never committed
+docs/papers/*.pdf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
