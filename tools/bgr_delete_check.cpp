@@ -6,6 +6,8 @@
 //   bgr_delete_check --base data/sift1m/base.fvecs --max-base 100000
 //     --queries data/sift1m/query.fvecs [--frac 0.1] [--R 64 --L-build 100
 //     --alpha 1.2] [--Ls 20,40,64,100] [--miss-sample 500] [--name delete10_sift100k]
+//     [--exact-all]    also run every policy with exact locate
+//     [--locate-only]  only measure the locate miss rate (for L_d sweeps)
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -111,14 +113,16 @@ int main(int argc, char** argv) {
     csv.flush();
   };
 
+  const bool locate_only = a.has("locate-only");
   // Lazy only: tombstones, no repair.
-  {
+  if (!locate_only) {
     auto idx = Index::load(cache);
     for (uint32_t d : dels) idx->mark_deleted(idx->slot_of_label(d));
     report("lazy_only", *idx, 0, RepairOutcome{}, 0, 0);
   }
   // Each policy, repairing right after each delete (single thread, deterministic).
   for (auto pol : {RouterPolicy::CheapOnly, RouterPolicy::CarefulOnly, RouterPolicy::Routed}) {
+    if (locate_only) break;
     for (auto mode : {LocateMode::Local, LocateMode::Exact}) {
       if (mode == LocateMode::Exact && !a.has("exact-all")) continue;
       auto idx = Index::load(cache);
@@ -144,7 +148,7 @@ int main(int argc, char** argv) {
     }
   }
   // Full rebuild over the live set (recall upper bound).
-  {
+  if (!locate_only) {
     auto idx = Index::load(cache);
     for (uint32_t d : dels) idx->mark_deleted(idx->slot_of_label(d));
     const uint64_t t0 = now_ns();

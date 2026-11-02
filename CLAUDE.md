@@ -77,4 +77,15 @@ The halves meet at one interface: the pipeline calls `repair(job)` and the route
 
 ## Commands
 
-Fill this in as the build takes shape: `make build`, `make test`, `make data`, `make smoke`, `make plots`.
+- `make build`: Release build into `build/` (warnings as errors)
+- `make test`: ctest (unit tests + 10 s stress test)
+- `make tsan` / `make asan`: sanitizer builds + stress tests. On this Mac they use Homebrew LLVM, because Apple clang 17's sanitizer runtimes crash or hang on macOS 26 (ADR-013)
+- `make data` (SIFT10K, SIFT1M) / `make data-deep` (DEEP1M, ~384 MB range download)
+- `make static`: Phase 1 static SIFT1M sweep → `results/static_sift1m/`
+- `make delete-check`: Phase 2 10%-delete check on SIFT100K → `results/delete10_sift100k/`
+- `make smoke`: every experiment at the SIFT100K smoke profile, then plots and README tables
+- `make plots` / `make readme`: regenerate plots and README tables from `results/`
+- One run: `./build/bgr_run --config <json> [--override '<merge patch>']`; one experiment: `.venv/bin/python -I scripts/run_experiments.py --profile configs/profiles/<p>.json --experiment configs/experiments/<e>.json`
+- Full Linux runs: `scripts/run_all.sh [sift1m|deep1m|all]`
+- `make format`: clang-format
+- macOS has no `timeout`; use `perl -e 'alarm shift; exec @ARGV' <secs> <cmd>`

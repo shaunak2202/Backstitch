@@ -32,8 +32,10 @@ int main(int argc, char** argv) {
 
   // Every label can be inserted many times over (as fresh labels), so the
   // test can run for minutes: label = row + n * generation.
-  const uint32_t max_generations = 64;
-  IndexParams p = tutil::small_params(data.dim, n * 4 + 1);
+  // Capacity for ~25K inserts per second of runtime (no slot reuse in v1).
+  const uint64_t cap64 = std::max<uint64_t>(4ULL * n, n0 + 25000ULL * seconds) + 1;
+  const uint32_t max_generations = static_cast<uint32_t>(cap64 / n + 2);
+  IndexParams p = tutil::small_params(data.dim, static_cast<uint32_t>(cap64));
   p.R = a.u32("R", 32);
   p.R_relaxed = p.R + 1;
   auto idx = std::make_unique<Index>(p);

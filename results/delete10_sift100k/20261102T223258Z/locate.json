@@ -1,0 +1,8 @@
+{
+  "L_d": 128,
+  "deletes_with_none_found": 0,
+  "in_neighbors_exact": 26907,
+  "in_neighbors_found_local": 17304,
+  "miss_rate": 0.3568959750250864,
+  "sampled_deletes": 500
+}

@@ -1,0 +1,23 @@
+{
+  "args": {
+    "base": "data/sift1m/base.fvecs",
+    "exact-all": "1",
+    "max-base": "100000",
+    "name": "delete10_sift100k",
+    "queries": "data/sift1m/query.fvecs"
+  },
+  "deleted": 10000,
+  "index": {
+    "L_build": 100,
+    "R": 64,
+    "R_relaxed": 65,
+    "alpha": 1.2000000476837158,
+    "n": 100000
+  },
+  "repair": {
+    "C_s": 64,
+    "L_d": 128,
+    "T": 2,
+    "delta_in": 32
+  }
+}
