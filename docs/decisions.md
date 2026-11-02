@@ -38,5 +38,5 @@ Greator Alg. 2 line 10 is `C ← C ∪ top-k_slot(S)`. Taken literally, a surviv
 ## ADR-012 α applied to unsquared distances
 FreshDiskANN Alg. 3 removes p′ when `α · d(p*, p′) ≤ d(p, p′)` with `d` the L2 distance. We compute squared distances and compare `α² · d² ≤ d²`, which is the same rule. (DiskANN's code multiplies squared distances by α, which corresponds to a smaller effective α; we follow the paper.)
 
-## ADR-013 ThreadSanitizer uses Homebrew LLVM on macOS
-Apple clang 17 (Xcode CLT) TSan crashes at startup on macOS 26 / Darwin 25.4 inside the runtime (`__tsan::SlotLock`), even for a ten-line program. Homebrew clang 23 works and detects a planted race. `make tsan` uses `/opt/homebrew/opt/llvm/bin/clang++` when it exists; Linux CI uses the system compiler.
+## ADR-013 Sanitizer builds use Homebrew LLVM on macOS
+On macOS 26 / Darwin 25.4, Apple clang 17's sanitizer runtimes are broken: TSan crashes at startup inside the runtime (`__tsan::SlotLock`) and ASan hangs, both even for a trivial program. Homebrew clang 23 works (its TSan catches a planted race). `make tsan` and `make asan` use `/opt/homebrew/opt/llvm/bin/clang++` when it exists; Linux CI uses the system compiler. Release builds still use Apple clang.

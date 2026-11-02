@@ -227,6 +227,7 @@ class Index {
  public:
   // Label capacity must cover every label that will ever be inserted.
   void reserve_labels(uint32_t max_label_plus_one);
+  uint32_t label_capacity() const { return label_capacity_; }
   RWSpinLock& lock_of(NodeId id) const { return locks_[id]; }
 };
 
