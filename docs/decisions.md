@@ -31,3 +31,12 @@ A local locate can miss in-neighbors. If we cleared `N_out(d)` after repair, tho
 
 ## ADR-010 Ground truth precomputed from the trace
 Recomputing brute-force ground truth inside the timed run would steal CPU from the measured threads. The trace is deterministic, so the live set after each round is known in advance; a separate tool computes per-round ground truth before the run, and the runner only compares.
+
+## ADR-011 SALC compensations skip p and nodes already in C **[deviation]**
+Greator Alg. 2 line 10 is `C ← C ∪ top-k_slot(S)`. Taken literally, a survivor equal to `p` (common: `v → p` is often a reverse edge) or already in `C` uses up a compensation slot without adding an edge. We take the top-k_slot of `S \ (C ∪ {p})`, so every compensation is a new edge. The `|D| · k_slot ≤ slot` bound of §5.1 still holds, so the light path still never exceeds R.
+
+## ADR-012 α applied to unsquared distances
+FreshDiskANN Alg. 3 removes p′ when `α · d(p*, p′) ≤ d(p, p′)` with `d` the L2 distance. We compute squared distances and compare `α² · d² ≤ d²`, which is the same rule. (DiskANN's code multiplies squared distances by α, which corresponds to a smaller effective α; we follow the paper.)
+
+## ADR-013 ThreadSanitizer uses Homebrew LLVM on macOS
+Apple clang 17 (Xcode CLT) TSan crashes at startup on macOS 26 / Darwin 25.4 inside the runtime (`__tsan::SlotLock`), even for a ten-line program. Homebrew clang 23 works and detects a planted race. `make tsan` uses `/opt/homebrew/opt/llvm/bin/clang++` when it exists; Linux CI uses the system compiler.
