@@ -14,8 +14,8 @@ enum class RouterPolicy : uint8_t { CheapOnly, CarefulOnly, Routed };
 
 struct RepairConfig {
   LocateMode locate = LocateMode::Local;
-  uint32_t L_d = 128;  // CONDA §5.1.3
-  SalcParams salc;     // T = 2
+  uint32_t L_d = 128;         // CONDA §5.1.3
+  SalcParams salc;            // T = 2
   WolverineParams wolverine;  // delta_in = 32, C_s = 64
   RouterPolicy policy = RouterPolicy::Routed;
   // A delete is "at risk" when some live out-neighbor has live in-degree

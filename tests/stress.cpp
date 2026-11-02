@@ -28,8 +28,7 @@ int main(int argc, char** argv) {
   else
     data = tutil::make_data(a.u32("n", 5000), 32, a.u64("seed", 1));
   const uint32_t n = data.n, n0 = n / 2;  // half built, half inserted over time
-  std::printf("stress: %u points (dim %u), %u s, %u searchers, %u workers\n", n, data.dim, seconds, searchers,
-              workers);
+  std::printf("stress: %u points (dim %u), %u s, %u searchers, %u workers\n", n, data.dim, seconds, searchers, workers);
 
   // Every label can be inserted many times over (as fresh labels), so the
   // test can run for minutes: label = row + n * generation.
@@ -123,11 +122,11 @@ int main(int argc, char** argv) {
   for (const auto& r : recs) careful += r.out.fix == Fix::Careful;
   std::printf("searches %llu, inserts %llu, deletes %llu, repairs %zu (careful %llu), backlog %llu\n",
               static_cast<unsigned long long>(searches.load()), static_cast<unsigned long long>(inserts.load()),
-              static_cast<unsigned long long>(deletes.load()), recs.size(),
-              static_cast<unsigned long long>(careful), static_cast<unsigned long long>(engine.backlog()));
-  std::printf("invariants: %s%s; unreachable live: %llu; rule-4 violations: %llu\n", inv.ok ? "ok" : "FAILED: ",
-              inv.ok ? "" : inv.first_error.c_str(), static_cast<unsigned long long>(unreachable),
-              static_cast<unsigned long long>(violations.load()));
+              static_cast<unsigned long long>(deletes.load()), recs.size(), static_cast<unsigned long long>(careful),
+              static_cast<unsigned long long>(engine.backlog()));
+  std::printf("invariants: %s%s; unreachable live: %llu; rule-4 violations: %llu\n",
+              inv.ok ? "ok" : "FAILED: ", inv.ok ? "" : inv.first_error.c_str(),
+              static_cast<unsigned long long>(unreachable), static_cast<unsigned long long>(violations.load()));
   const bool pass = inv.ok && violations.load() == 0 && engine.backlog() == 0 && recs.size() == deletes.load();
   std::printf("%s\n", pass ? "PASS" : "FAIL");
   return pass ? 0 : 1;

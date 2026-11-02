@@ -120,11 +120,11 @@ TEST(Wolverine, CandidateRegion) {
     return in_candidate_region(dxp, dxo, 4.0f);
   };
   // CR is the part of the crescent beside p_out on p's side (Fig. 5b).
-  EXPECT_TRUE(cr(1.5f, 1.9f));    // all three conditions hold
-  EXPECT_TRUE(cr(1.9f, 1.95f));   // 3.81 + 4 > 7.41: still acute
-  EXPECT_FALSE(cr(3.0f, 0.5f));   // beyond p_out: angle x-p_out-p is obtuse
-  EXPECT_FALSE(cr(1.0f, 0.0f));   // too close to p (condition 1 fails)
-  EXPECT_FALSE(cr(5.0f, 0.0f));   // too far from p_out (condition 2 fails)
+  EXPECT_TRUE(cr(1.5f, 1.9f));   // all three conditions hold
+  EXPECT_TRUE(cr(1.9f, 1.95f));  // 3.81 + 4 > 7.41: still acute
+  EXPECT_FALSE(cr(3.0f, 0.5f));  // beyond p_out: angle x-p_out-p is obtuse
+  EXPECT_FALSE(cr(1.0f, 0.0f));  // too close to p (condition 1 fails)
+  EXPECT_FALSE(cr(5.0f, 0.0f));  // too far from p_out (condition 2 fails)
 }
 
 TEST(Wolverine, AddsInEdgesToOutNeighborsAndRemovesInEdges) {
@@ -238,8 +238,8 @@ TEST(Repair, TenPercentDeleteUnderEachPolicy) {
         EXPECT_EQ(idx->count_state(NodeState::Repaired), 0u) << to_string(pol);
       }
       const double r = mean_recall(*idx, queries, gt, 40);
-      std::printf("[10%% delete] %-12s locate=%-5s recall %.4f (lazy %.4f) unreachable %llu\n",
-                  to_string(pol).c_str(), mode == LocateMode::Exact ? "exact" : "local", r, lazy_recall,
+      std::printf("[10%% delete] %-12s locate=%-5s recall %.4f (lazy %.4f) unreachable %llu\n", to_string(pol).c_str(),
+                  mode == LocateMode::Exact ? "exact" : "local", r, lazy_recall,
                   static_cast<unsigned long long>(idx->count_unreachable_live()));
       EXPECT_GT(r, 0.7) << to_string(pol);  // sanity: the graph still searches
       EXPECT_EQ(idx->count_unreachable_live(), 0u) << to_string(pol);

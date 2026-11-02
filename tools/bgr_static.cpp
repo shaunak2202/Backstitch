@@ -90,7 +90,7 @@ int main(int argc, char** argv) {
   const std::string dir = make_run_dir(a.str("results", source_dir() + "/results"), name);
   nlohmann::json cfg;
   for (auto& [k, v] : a.all()) cfg["args"][k] = v;
-  cfg["index"] = {{"R", ip.R},         {"R_relaxed", ip.R_relaxed}, {"L_build", ip.L_build},
+  cfg["index"] = {{"R", ip.R},         {"R_relaxed", ip.R_relaxed},       {"L_build", ip.L_build},
                   {"alpha", ip.alpha}, {"build_passes", ip.build_passes}, {"n", base.n},
                   {"dim", base.dim}};
   cfg["threads"] = threads;

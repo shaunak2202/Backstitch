@@ -38,6 +38,8 @@ inline float l2sq_scalar(const float* a, const float* b, uint32_t dim) {
   return static_cast<float>(s);
 }
 
-inline void prefetch(const void* p) { __builtin_prefetch(p, 0, 3); }
+inline void prefetch(const void* p) {
+  __builtin_prefetch(p, 0, 3);
+}
 
 }  // namespace bgr

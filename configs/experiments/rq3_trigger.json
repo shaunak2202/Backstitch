@@ -1,0 +1,13 @@
+{
+  "_comment": "RQ3: which trigger works best? every_delete, indegree (urgent when an out-neighbor's live in-degree <= R/8, the rest released at 1%), backlog (all released at 1%).",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"version": "background", "policy": "routed"}},
+  "runs": [
+    {"name": "every_delete", "override": {"engine": {"trigger": "every_delete"}}},
+    {"name": "indegree", "override": {"engine": {"trigger": "indegree", "defer_frac": 0.01}}},
+    {"name": "backlog", "override": {"engine": {"trigger": "backlog", "backlog_frac": 0.01}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["every_delete", "indegree", "backlog"], "label": "engine.trigger",
+     "metrics": "p999,recall,backlog", "out": "rq3_trigger.png", "title": "RQ3: triggers"}
+  ]
+}

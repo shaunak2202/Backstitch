@@ -7,7 +7,9 @@ namespace bgr {
 
 namespace {
 
-bool contains(const std::vector<NodeId>& v, NodeId x) { return std::find(v.begin(), v.end(), x) != v.end(); }
+bool contains(const std::vector<NodeId>& v, NodeId x) {
+  return std::find(v.begin(), v.end(), x) != v.end();
+}
 
 }  // namespace
 
@@ -35,10 +37,10 @@ void salc_repair_node(Index& idx, NodeId p, const SalcParams& sp, RepairOutcome&
     bool heavy = false;
     if (D.size() < sp.T) {
       // Light repair, lines 5-11.
-      const uint32_t deg = static_cast<uint32_t>(cur.size());  // |N_out(p)| before removal
-      const int64_t slot = static_cast<int64_t>(R) - static_cast<int64_t>(C.size());           // line 5
-      const uint32_t k_slot = static_cast<uint32_t>(std::max<int64_t>(slot / deg, 1));       // line 6
-      for (NodeId v : D) {                                                                    // line 7
+      const uint32_t deg = static_cast<uint32_t>(cur.size());                           // |N_out(p)| before removal
+      const int64_t slot = static_cast<int64_t>(R) - static_cast<int64_t>(C.size());    // line 5
+      const uint32_t k_slot = static_cast<uint32_t>(std::max<int64_t>(slot / deg, 1));  // line 6
+      for (NodeId v : D) {                                                              // line 7
         // line 8: S <- N_out(v) \ LD. We also skip p and nodes already in C so
         // that each of the k_slot compensations is a new edge (ADR-011).
         S.clear();

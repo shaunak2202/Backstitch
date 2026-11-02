@@ -13,8 +13,8 @@ namespace bgr {
 
 struct IndexParams {
   uint32_t dim = 0;
-  uint32_t capacity = 0;  // total slots including the start node
-  uint32_t R = 64;        // strict out-degree bound; every prune targets R
+  uint32_t capacity = 0;    // total slots including the start node
+  uint32_t R = 64;          // strict out-degree bound; every prune targets R
   uint32_t R_relaxed = 65;  // Greator R' (§6): reverse-edge additions may fill up to R'
   uint32_t L_build = 100;
   float alpha = 1.2f;
@@ -24,7 +24,9 @@ struct IndexParams {
 enum class NodeState : uint8_t { Empty = 0, Live = 1, Deleted = 2, Repaired = 3, Detached = 4 };
 
 // Tombstoned = any state after Live. Repair treats all of these as LD.
-inline bool is_tombstoned(NodeState s) { return s >= NodeState::Deleted; }
+inline bool is_tombstoned(NodeState s) {
+  return s >= NodeState::Deleted;
+}
 
 // Bounded, distance-sorted candidate list for GreedySearch (FreshDiskANN Alg. 1).
 class CandidateList {
@@ -242,11 +244,11 @@ class Index {
 void robust_prune(const Index& idx, NodeId p, const std::vector<NodeId>& cand, float alpha, uint32_t R,
                   std::vector<NodeId>& out, PruneScratch& s);
 // Same, for a point given by its vector rather than a slot.
-void robust_prune_vec(const Index& idx, const float* xp, NodeId p, const std::vector<NodeId>& cand,
-                      float alpha, uint32_t R, std::vector<NodeId>& out, PruneScratch& s);
+void robust_prune_vec(const Index& idx, const float* xp, NodeId p, const std::vector<NodeId>& cand, float alpha,
+                      uint32_t R, std::vector<NodeId>& out, PruneScratch& s);
 // Wolverine §2.1 EdgeTrim(p, C, theta): alpha = 1 with strict '<' occlusion.
-void edge_trim(const Index& idx, NodeId p, const std::vector<NodeId>& cand, uint32_t theta,
-               std::vector<NodeId>& out, PruneScratch& s);
+void edge_trim(const Index& idx, NodeId p, const std::vector<NodeId>& cand, uint32_t theta, std::vector<NodeId>& out,
+               PruneScratch& s);
 
 // ---- template implementation ---------------------------------------------
 

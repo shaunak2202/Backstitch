@@ -1,0 +1,16 @@
+{
+  "_comment": "RQ1 under the other two workloads: replacement-heavy (close variants) and drifting (k-means clusters in time order, oldest deleted first).",
+  "base": {"engine": {"trigger": "every_delete", "policy": "routed"}},
+  "runs": [
+    {"name": "replacement_inline", "override": {"workload": {"kind": "replacement"}, "engine": {"version": "inline"}}},
+    {"name": "replacement_background", "override": {"workload": {"kind": "replacement"}, "engine": {"version": "background"}}},
+    {"name": "drifting_inline", "override": {"workload": {"kind": "drifting"}, "engine": {"version": "inline"}}},
+    {"name": "drifting_background", "override": {"workload": {"kind": "drifting"}, "engine": {"version": "background"}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["replacement_inline", "replacement_background"], "label": "engine.version",
+     "metrics": "p999,recall", "out": "rq1_replacement.png", "title": "RQ1, replacement-heavy workload"},
+    {"kind": "timeline", "runs": ["drifting_inline", "drifting_background"], "label": "engine.version",
+     "metrics": "p999,recall", "out": "rq1_drifting.png", "title": "RQ1, drifting workload"}
+  ]
+}

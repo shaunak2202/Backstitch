@@ -48,7 +48,9 @@ Engine::Engine(Index& idx, const EngineConfig& cfg)
   }
 }
 
-Engine::~Engine() { stop(false); }
+Engine::~Engine() {
+  stop(false);
+}
 
 bool Engine::remove(uint32_t label, uint32_t round) {
   const NodeId d = idx_->slot_of_label(label);
@@ -59,9 +61,7 @@ bool Engine::remove(uint32_t label, uint32_t round) {
   RepairJob job{d, round, now_ns(), Lane::Urgent};
   std::vector<RepairJob> ready;
   switch (cfg_.trigger) {
-    case TriggerKind::EveryDelete:
-      ready.push_back(job);
-      break;
+    case TriggerKind::EveryDelete: ready.push_back(job); break;
     case TriggerKind::InDegree: {
       // Urgent if some live out-neighbor's live in-degree is now <= tau_trig.
       if (repairer_->risk(d) <= static_cast<int32_t>(tau_trig_)) {

@@ -1,0 +1,13 @@
+{
+  "_comment": "RQ5: does routing per delete beat always using one fix? Background repair, every_delete trigger.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"version": "background", "trigger": "every_delete"}},
+  "runs": [
+    {"name": "routed", "override": {"engine": {"policy": "routed"}}},
+    {"name": "cheap_only", "override": {"engine": {"policy": "cheap_only"}}},
+    {"name": "careful_only", "override": {"engine": {"policy": "careful_only"}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["routed", "cheap_only", "careful_only"], "label": "engine.policy",
+     "metrics": "recall,backlog,antihubs", "out": "rq5_routing.png", "title": "RQ5: routing"}
+  ]
+}

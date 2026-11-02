@@ -36,8 +36,7 @@ class RWSpinLock {
     uint32_t spins = 0;
     for (;;) {
       uint32_t v = s_.load(std::memory_order_relaxed);
-      if (!(v & kWriter) &&
-          s_.compare_exchange_weak(v, v + 1, std::memory_order_acquire, std::memory_order_relaxed))
+      if (!(v & kWriter) && s_.compare_exchange_weak(v, v + 1, std::memory_order_acquire, std::memory_order_relaxed))
         return;
       backoff(spins);
     }
@@ -48,8 +47,8 @@ class RWSpinLock {
     uint32_t spins = 0;
     for (;;) {
       uint32_t v = s_.load(std::memory_order_relaxed);
-      if (!(v & kWriter) && s_.compare_exchange_weak(v, v | kWriter, std::memory_order_acquire,
-                                                     std::memory_order_relaxed))
+      if (!(v & kWriter) &&
+          s_.compare_exchange_weak(v, v | kWriter, std::memory_order_acquire, std::memory_order_relaxed))
         break;
       backoff(spins);
     }

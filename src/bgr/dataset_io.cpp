@@ -131,18 +131,34 @@ bool ends_with(const std::string& s, const std::string& suf) {
 
 }  // namespace
 
-Matrix<float> read_fvecs(const std::string& p, uint32_t m) { return read_xvecs<float, float>(p, m); }
-Matrix<int32_t> read_ivecs(const std::string& p, uint32_t m) { return read_xvecs<int32_t, int32_t>(p, m); }
+Matrix<float> read_fvecs(const std::string& p, uint32_t m) {
+  return read_xvecs<float, float>(p, m);
+}
+Matrix<int32_t> read_ivecs(const std::string& p, uint32_t m) {
+  return read_xvecs<int32_t, int32_t>(p, m);
+}
 Matrix<float> read_bvecs_as_float(const std::string& p, uint32_t m) {
   return read_xvecs<uint8_t, float>(p, m);
 }
-Matrix<float> read_fbin(const std::string& p, uint32_t m) { return read_xbin<float, float>(p, m); }
-Matrix<int32_t> read_ibin(const std::string& p, uint32_t m) { return read_xbin<int32_t, int32_t>(p, m); }
+Matrix<float> read_fbin(const std::string& p, uint32_t m) {
+  return read_xbin<float, float>(p, m);
+}
+Matrix<int32_t> read_ibin(const std::string& p, uint32_t m) {
+  return read_xbin<int32_t, int32_t>(p, m);
+}
 
-void write_fvecs(const std::string& p, const Matrix<float>& m) { write_xvecs(p, m); }
-void write_ivecs(const std::string& p, const Matrix<int32_t>& m) { write_xvecs(p, m); }
-void write_fbin(const std::string& p, const Matrix<float>& m) { write_xbin(p, m); }
-void write_ibin(const std::string& p, const Matrix<int32_t>& m) { write_xbin(p, m); }
+void write_fvecs(const std::string& p, const Matrix<float>& m) {
+  write_xvecs(p, m);
+}
+void write_ivecs(const std::string& p, const Matrix<int32_t>& m) {
+  write_xvecs(p, m);
+}
+void write_fbin(const std::string& p, const Matrix<float>& m) {
+  write_xbin(p, m);
+}
+void write_ibin(const std::string& p, const Matrix<int32_t>& m) {
+  write_xbin(p, m);
+}
 
 Matrix<float> read_vectors(const std::string& path, uint32_t max_rows) {
   if (ends_with(path, ".fvecs")) return read_fvecs(path, max_rows);

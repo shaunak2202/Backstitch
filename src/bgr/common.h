@@ -13,9 +13,9 @@ inline constexpr NodeId kStartNode = 0;
 inline constexpr uint32_t kNoLabel = std::numeric_limits<uint32_t>::max();
 
 inline uint64_t now_ns() {
-  return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
-                                   std::chrono::steady_clock::now().time_since_epoch())
-                                   .count());
+  return static_cast<uint64_t>(
+      std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+          .count());
 }
 
 // splitmix64: small, fast and fully determined by the seed on every platform
@@ -30,9 +30,7 @@ class Rng {
     return z ^ (z >> 31);
   }
   // Uniform in [0, n). Lemire's multiply-shift; the tiny bias is irrelevant here.
-  uint64_t below(uint64_t n) {
-    return static_cast<uint64_t>((static_cast<unsigned __int128>(next()) * n) >> 64);
-  }
+  uint64_t below(uint64_t n) { return static_cast<uint64_t>((static_cast<unsigned __int128>(next()) * n) >> 64); }
   double uniform() { return static_cast<double>(next() >> 11) * 0x1.0p-53; }
   double normal();  // Box-Muller, defined in dataset_io.cpp
 

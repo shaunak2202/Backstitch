@@ -85,7 +85,7 @@ target_compile_definitions(bgr PRIVATE
   BGR_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries(bgr PUBLIC Threads::Threads nlohmann_json::nlohmann_json)
 
-foreach(tool bgr_static bgr_gt bgr_trace bgr_run)
+foreach(tool bgr_static bgr_gt bgr_trace bgr_run bgr_delete_check)
   if(NOT EXISTS ${CMAKE_SOURCE_DIR}/tools/${tool}.cpp)
     continue()
   endif()

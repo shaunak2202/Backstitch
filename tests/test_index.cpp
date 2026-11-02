@@ -176,8 +176,7 @@ TEST(RWSpinLock, LockSetLocksInAscendingOrderAndExcludes) {
   for (int t = 0; t < 4; ++t)
     th.emplace_back([&, t] {
       for (int i = 0; i < 2000; ++i) {
-        std::vector<uint32_t> ids = {static_cast<uint32_t>((t * 3 + i) % 8), static_cast<uint32_t>((t + i) % 8),
-                                     0u};
+        std::vector<uint32_t> ids = {static_cast<uint32_t>((t * 3 + i) % 8), static_cast<uint32_t>((t + i) % 8), 0u};
         LockSet<std::unique_ptr<RWSpinLock[]>> ls(locks, ids);
         ASSERT_TRUE(std::is_sorted(ls.ids().begin(), ls.ids().end()));
         ++counter;  // every set includes lock 0, so this is exclusive

@@ -1,0 +1,12 @@
+{
+  "_comment": "RQ1 variant matching the plan's version table literally: inline and background both always use the careful (Wolverine++) fix (ADR-004).",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"trigger": "every_delete", "policy": "careful_only"}},
+  "runs": [
+    {"name": "inline", "override": {"engine": {"version": "inline"}}},
+    {"name": "background", "override": {"engine": {"version": "background"}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["inline", "background"], "metrics": "p999,recall", "out": "rq1_careful.png",
+     "title": "RQ1 with the careful fix only"}
+  ]
+}

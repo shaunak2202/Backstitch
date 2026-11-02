@@ -84,9 +84,9 @@ void Index::greedy_search(const float* q, uint32_t L, SearchScratch& s, SearchSt
   uint32_t cmps = 1, tomb = 0;
   while (s.pool.has_unexpanded()) {
     const CandidateList::Entry e = s.pool.pop_closest_unexpanded();  // p* <- argmin L \ V
-    s.expanded.push_back(e.id);                                    // V <- V ∪ {p*}
+    s.expanded.push_back(e.id);                                      // V <- V ∪ {p*}
     if (is_tombstoned(state(e.id))) ++tomb;
-    copy_neighbors(e.id, s.nbrs);                                  // L <- L ∪ N_out(p*)
+    copy_neighbors(e.id, s.nbrs);  // L <- L ∪ N_out(p*)
     for (NodeId n : s.nbrs) {
       if (s.tag[n] != s.epoch) prefetch(vec(n));
     }

@@ -1,0 +1,15 @@
+{
+  "_comment": "RQ4: how many background workers keep up? Updates arrive at 4x the profile's rate so that a small pool falls behind.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"version": "background", "trigger": "every_delete", "policy": "routed"},
+           "load_scale": {"update_ops_per_sec": 4.0}},
+  "runs": [
+    {"name": "W1", "override": {"engine": {"workers": 1}}},
+    {"name": "W2", "override": {"engine": {"workers": 2}}},
+    {"name": "W4", "override": {"engine": {"workers": 4}}},
+    {"name": "W8", "override": {"engine": {"workers": 8}}}
+  ],
+  "plots": [
+    {"kind": "sweep", "runs": ["W1", "W2", "W4", "W8"], "x": "engine.workers",
+     "metrics": "backlog_max,p999,recall_mean", "out": "rq4_workers.png", "title": "RQ4: background workers"}
+  ]
+}

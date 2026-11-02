@@ -53,16 +53,19 @@ std::string sysctl_str(const char* name) {
 
 }  // namespace
 
-std::string source_dir() { return BGR_SOURCE_DIR; }
+std::string source_dir() {
+  return BGR_SOURCE_DIR;
+}
 
 MachineInfo machine_info() {
   MachineInfo m;
-  struct utsname u {};
+  struct utsname u{};
   if (uname(&u) == 0) m.os = std::string(u.sysname) + " " + u.release + " " + u.machine;
   m.logical_cores = std::thread::hardware_concurrency();
 #if defined(__APPLE__)
   m.cpu = sysctl_str("machdep.cpu.brand_string");
-  m.physical_cores = sysctl_num<int32_t>("hw.physicalcpu") > 0 ? static_cast<uint32_t>(sysctl_num<int32_t>("hw.physicalcpu")) : 0;
+  m.physical_cores =
+      sysctl_num<int32_t>("hw.physicalcpu") > 0 ? static_cast<uint32_t>(sysctl_num<int32_t>("hw.physicalcpu")) : 0;
   m.perf_cores = static_cast<uint32_t>(sysctl_num<int32_t>("hw.perflevel0.physicalcpu"));
   m.efficiency_cores = static_cast<uint32_t>(sysctl_num<int32_t>("hw.perflevel1.physicalcpu"));
   m.memory_bytes = sysctl_num<uint64_t>("hw.memsize");

@@ -1,0 +1,14 @@
+{
+  "_comment": "RQ2: how far can repair fall behind before recall drops? The backlog trigger holds repair until B deletes are pending (B as a fraction of the initial index), so the backlog saws between 0 and B. lazy_only is the never-repaired limit.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"version": "background", "trigger": "backlog", "policy": "routed"}},
+  "runs": [
+    {"name": "B0.5pct", "override": {"engine": {"backlog_frac": 0.005}}},
+    {"name": "B2pct", "override": {"engine": {"backlog_frac": 0.02}}},
+    {"name": "B8pct", "override": {"engine": {"backlog_frac": 0.08}}},
+    {"name": "lazy_only", "override": {"engine": {"version": "lazy_only"}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["B0.5pct", "B2pct", "B8pct", "lazy_only"], "label": "name",
+     "metrics": "backlog,recall,p999", "out": "rq2_debt.png", "title": "RQ2: repair debt vs recall"}
+  ]
+}
