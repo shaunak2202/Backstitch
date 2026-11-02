@@ -101,7 +101,7 @@ int main(int argc, char** argv) {
     csv << name << "," << secs << "," << cheap << "," << careful << "," << tot.salc_light << "," << tot.salc_heavy
         << "," << tot.edges_added << "," << idx.count_unreachable_live() << "," << idx.count_state(NodeState::Deleted)
         << "," << idx.count_state(NodeState::Repaired) << ","
-        << static_cast<double>(edges) / (idx.live_nodes().size() + 1);
+        << static_cast<double>(edges) / static_cast<double>(idx.live_nodes().size() + 1);
     std::printf("%-22s %7.2fs inv=%s", name.c_str(), secs, inv.ok ? "ok" : inv.first_error.c_str());
     for (uint32_t L : Ls) {
       const double r = recall_at(idx, L);

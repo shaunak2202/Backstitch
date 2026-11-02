@@ -175,9 +175,9 @@ RunResult run_experiment(const RunConfig& c) {
   // Fractions of the initial size resolve to absolute limits here.
   RunConfig rc = c;
   if (c.backlog_frac > 0)
-    rc.engine.backlog_limit = std::max<uint32_t>(1, static_cast<uint32_t>(c.backlog_frac * trace.initial.size()));
+    rc.engine.backlog_limit = std::max<uint32_t>(1, static_cast<uint32_t>(c.backlog_frac * static_cast<double>(trace.initial.size())));
   if (c.defer_frac > 0)
-    rc.engine.defer_limit = std::max<uint32_t>(1, static_cast<uint32_t>(c.defer_frac * trace.initial.size()));
+    rc.engine.defer_limit = std::max<uint32_t>(1, static_cast<uint32_t>(c.defer_frac * static_cast<double>(trace.initial.size())));
 
   // ---- output directory and metadata ---------------------------------------------------
   res.dir = make_run_dir(c.results_root.empty() ? source_dir() + "/results" : c.results_root, c.name);
