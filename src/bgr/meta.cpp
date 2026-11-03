@@ -93,7 +93,13 @@ nlohmann::json run_meta(uint64_t seed) {
   j["seed"] = seed;
   j["timestamp_utc"] = ts;
   j["git_commit"] = run_cmd("git -C '" + src + "' rev-parse HEAD 2>/dev/null");
-  j["git_dirty"] = !run_cmd("git -C '" + src + "' status --porcelain --untracked-files=no 2>/dev/null").empty();
+  // Dirty = uncommitted changes to anything that affects a run (code, build,
+  // configs, scripts); regenerated plots and docs do not count.
+  j["git_dirty"] = !run_cmd("git -C '" + src +
+                            "' status --porcelain --untracked-files=no -- src tools tests CMakeLists.txt configs "
+                            "scripts 2>/dev/null")
+                        .empty();
+  j["git_dirty_any"] = !run_cmd("git -C '" + src + "' status --porcelain --untracked-files=no 2>/dev/null").empty();
   j["build_flags"] = BGR_BUILD_FLAGS;
   // Background load when the run starts: a busy machine corrupts tail
   // latencies (a stray process once did, see ADR-014), so record it.

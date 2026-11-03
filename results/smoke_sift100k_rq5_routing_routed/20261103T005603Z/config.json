@@ -1,0 +1,56 @@
+{
+  "dataset": {
+    "base": "data/sift1m/base.fvecs",
+    "max_base": 100000,
+    "queries": "data/sift1m/query.fvecs",
+    "recall_queries": 1000
+  },
+  "engine": {
+    "C_s": 64,
+    "L_d": 128,
+    "T": 2,
+    "backlog_frac": 0.0,
+    "backlog_limit": 1,
+    "defer_frac": 0.0,
+    "defer_limit": 0,
+    "delta_in": 32,
+    "locate": "local",
+    "policy": "routed",
+    "rebuild_every": 5,
+    "tau_risk": 0,
+    "tau_trig": 0,
+    "trigger": "every_delete",
+    "version": "background",
+    "workers": 2
+  },
+  "index": {
+    "L_build": 100,
+    "R": 64,
+    "R_relaxed": 65,
+    "alpha": 1.2000000476837158,
+    "build_passes": 2,
+    "build_threads": 0
+  },
+  "load": {
+    "L_search": 64,
+    "allow_oversubscribe": false,
+    "k": 10,
+    "mode": "fixed",
+    "search_qps_per_thread": 500.0,
+    "search_threads": 4,
+    "settle_seconds": 0.0,
+    "update_ops_per_sec": 1000.0
+  },
+  "name": "smoke_sift100k_rq5_routing_routed",
+  "seed": 42,
+  "workload": {
+    "clusters": 64,
+    "init_frac": 0.9,
+    "kind": "random_churn",
+    "rho": 0.5,
+    "rounds": 20,
+    "seed": 42,
+    "update_frac": 0.01,
+    "window_frac": 0.5
+  }
+}

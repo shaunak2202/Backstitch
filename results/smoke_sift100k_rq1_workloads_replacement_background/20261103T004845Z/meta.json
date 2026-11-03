@@ -1,0 +1,37 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "10a65e11a31727f811efba276201d371e0f3f8a5",
+  "git_dirty": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/363959f972d25e10.idx",
+  "index_cached": true,
+  "load_avg": [
+    3.3740234375,
+    4.2275390625,
+    4.7509765625
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 25.4.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 4,
+    "total_timed": 7,
+    "update": 1,
+    "workers": 2
+  },
+  "timestamp_utc": "2026-11-03T00:48:45Z",
+  "top_processes": "  PID  %CPU COMM\n  409  16.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n21064  11.2 /Users/shaunak/Projects/Backstitch/build/bgr_run\n  672  10.4 /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/MacOS/Safari\n  670  10.0 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd\n94328   9.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/a435d168f1c6a344.trace"
+}

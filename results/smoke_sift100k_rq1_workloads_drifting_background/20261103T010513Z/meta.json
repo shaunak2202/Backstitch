@@ -1,0 +1,37 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "10a65e11a31727f811efba276201d371e0f3f8a5",
+  "git_dirty": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/cc97f328222b79e2.idx",
+  "index_cached": true,
+  "load_avg": [
+    2.7236328125,
+    2.6015625,
+    3.25146484375
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 25.4.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 4,
+    "total_timed": 7,
+    "update": 1,
+    "workers": 2
+  },
+  "timestamp_utc": "2026-11-03T01:05:13Z",
+  "top_processes": "  PID  %CPU COMM\n 4836  25.5 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService\n  558  16.4 /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd\n 1097  15.4 /Applications/Stats.app/Contents/MacOS/Stats\n84379  13.4 /usr/sbin/bluetoothd\n22707  11.2 /Users/shaunak/Projects/Backstitch/build/bgr_run",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/080d232feb66eae3.trace"
+}

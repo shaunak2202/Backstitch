@@ -1,0 +1,37 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "10a65e11a31727f811efba276201d371e0f3f8a5",
+  "git_dirty": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/f37718048a878ac1.idx",
+  "index_cached": true,
+  "load_avg": [
+    2.28662109375,
+    3.08349609375,
+    3.9375
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 25.4.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 4,
+    "total_timed": 7,
+    "update": 1,
+    "workers": 2
+  },
+  "timestamp_utc": "2026-11-03T00:56:42Z",
+  "top_processes": "  PID  %CPU COMM\n21860   9.1 /Users/shaunak/Projects/Backstitch/build/bgr_run\n  409   6.5 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  649   5.4 /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd\n  664   5.0 /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd\n  242   4.5 /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/340fc30604a3d736.trace"
+}

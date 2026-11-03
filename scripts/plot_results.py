@@ -170,7 +170,8 @@ def timeline(args):
                 col = {"recall": "recall", "backlog": "backlog", "unreachable": "unreachable_live",
                        "antihubs": "antihubs"}[m]
                 x, y = run.rounds["round"].values, run.rounds[col].values
-            ax.plot(x, y, STYLES[slot], color=SLOTS[slot], linewidth=2, label=lab)
+            # Dashed/dotted series draw above solid ones so exact overlaps stay visible.
+            ax.plot(x, y, STYLES[slot], color=SLOTS[slot], linewidth=2, label=lab, zorder=2 + slot)
             direct_label(ax, x, y, lab, SLOTS[slot])
             table += [{"series": lab, "metric": m, "x": xi, "y": yi, "run": run.dir} for xi, yi in zip(x, y)]
         style_axes(ax, xlabel, ylabel, ylabel)

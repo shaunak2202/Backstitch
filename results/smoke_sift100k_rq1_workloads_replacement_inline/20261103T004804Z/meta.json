@@ -1,0 +1,37 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "10a65e11a31727f811efba276201d371e0f3f8a5",
+  "git_dirty": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/363959f972d25e10.idx",
+  "index_cached": true,
+  "load_avg": [
+    3.70458984375,
+    4.39111328125,
+    4.8310546875
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 25.4.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 4,
+    "total_timed": 5,
+    "update": 1,
+    "workers": 0
+  },
+  "timestamp_utc": "2026-11-03T00:48:04Z",
+  "top_processes": "  PID  %CPU COMM\n  409  26.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n20993  11.4 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python\n57654   4.7 /Applications/Claude.app/Contents/MacOS/Claude\n84379   4.2 /usr/sbin/bluetoothd\n 1097   3.3 /Applications/Stats.app/Contents/MacOS/Stats",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/a435d168f1c6a344.trace"
+}

@@ -1,0 +1,24 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "busy_processes": "",
+  "git_commit": "10a65e11a31727f811efba276201d371e0f3f8a5",
+  "git_dirty": false,
+  "load_avg": [
+    2.64306640625,
+    4.3935546875,
+    5.05615234375
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 25.4.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "timestamp_utc": "2026-11-03T00:42:42Z",
+  "top_processes": "  PID  %CPU COMM\n20201  94.1 ./build/bgr_static\n 1097  22.2 /Applications/Stats.app/Contents/MacOS/Stats\n  409  18.5 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  587  12.8 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n57680  10.7 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+}

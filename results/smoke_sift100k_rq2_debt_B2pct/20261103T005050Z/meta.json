@@ -1,0 +1,37 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "10a65e11a31727f811efba276201d371e0f3f8a5",
+  "git_dirty": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/f37718048a878ac1.idx",
+  "index_cached": true,
+  "load_avg": [
+    3.4072265625,
+    3.810546875,
+    4.5
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 25.4.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 4,
+    "total_timed": 7,
+    "update": 1,
+    "workers": 2
+  },
+  "timestamp_utc": "2026-11-03T00:50:50Z",
+  "top_processes": "  PID  %CPU COMM\n57680  24.7 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)\n  409  21.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n57667  16.7 /Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper\n21242   9.3 /Users/shaunak/Projects/Backstitch/build/bgr_run\n 1097   8.3 /Applications/Stats.app/Contents/MacOS/Stats",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/340fc30604a3d736.trace"
+}

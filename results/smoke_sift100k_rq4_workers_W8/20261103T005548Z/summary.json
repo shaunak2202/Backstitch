@@ -1,0 +1,52 @@
+{
+  "backlog_at_end": 0,
+  "delete_us": {
+    "max": 273.459,
+    "p50": 5.625,
+    "p99": 44.0,
+    "p999": 55.416
+  },
+  "drain_seconds": 6.67e-07,
+  "insert_us": {
+    "max": 1321.0,
+    "p50": 589.792,
+    "p99": 1053.958
+  },
+  "invariant_error": "",
+  "invariants_ok": true,
+  "rebuild_seconds": [],
+  "recall_mean": 0.9987,
+  "recall_min": 0.9979999999999998,
+  "repair_us": {
+    "max": 6030.916,
+    "p50": 1194.292,
+    "p99": 3666.666
+  },
+  "repairs": 18000,
+  "repairs_careful": 363,
+  "repairs_cheap": 17637,
+  "run_seconds": 13.353334666,
+  "search_queueing_us": {
+    "p50": 0.0,
+    "p99": 0.0,
+    "p999": 0.0
+  },
+  "search_response_us": {
+    "max": 407.167,
+    "p50": 126.791,
+    "p99": 191.583,
+    "p999": 312.25
+  },
+  "search_service_us": {
+    "max": 407.167,
+    "p50": 126.791,
+    "p99": 191.583,
+    "p999": 312.25
+  },
+  "searches": 26707,
+  "update_lag_us": {
+    "max": 110669.291,
+    "p50": 43528.75,
+    "p99": 102819.375
+  }
+}

@@ -1,0 +1,13 @@
+metric,x,y,run
+backlog_max,1,11709.0,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W1/20261103T005452Z
+backlog_max,2,769.0,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W2/20261103T005521Z
+backlog_max,4,0.0,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W4/20261103T005535Z
+backlog_max,8,0.0,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W8/20261103T005548Z
+p999,1,161.0,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W1/20261103T005452Z
+p999,2,198.208,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W2/20261103T005521Z
+p999,4,343.375,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W4/20261103T005535Z
+p999,8,312.25,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W8/20261103T005548Z
+recall_mean,1,0.9990047619047617,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W1/20261103T005452Z
+recall_mean,2,0.9986857142857142,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W2/20261103T005521Z
+recall_mean,4,0.9987,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W4/20261103T005535Z
+recall_mean,8,0.9987,/Users/shaunak/Projects/Backstitch/results/smoke_sift100k_rq4_workers_W8/20261103T005548Z
