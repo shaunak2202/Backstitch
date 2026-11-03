@@ -11,7 +11,9 @@
 #if defined(__APPLE__)
 #include <sys/sysctl.h>
 #endif
+#include <stdlib.h>
 #include <sys/utsname.h>
+#include <unistd.h>
 
 #ifndef BGR_BUILD_FLAGS
 #define BGR_BUILD_FLAGS "unknown"
@@ -93,6 +95,14 @@ nlohmann::json run_meta(uint64_t seed) {
   j["git_commit"] = run_cmd("git -C '" + src + "' rev-parse HEAD 2>/dev/null");
   j["git_dirty"] = !run_cmd("git -C '" + src + "' status --porcelain --untracked-files=no 2>/dev/null").empty();
   j["build_flags"] = BGR_BUILD_FLAGS;
+  // Background load when the run starts: a busy machine corrupts tail
+  // latencies (a stray process once did, see ADR-014), so record it.
+  double load[3] = {0, 0, 0};
+  if (getloadavg(load, 3) == 3) j["load_avg"] = {load[0], load[1], load[2]};
+  j["top_processes"] = run_cmd("ps -Ao pid,%cpu,comm -r 2>/dev/null | head -6");
+  // Any other process above 50% CPU right now (a stray spinning process shows ~100%).
+  j["busy_processes"] = run_cmd("ps -Ao pid,%cpu,comm -r 2>/dev/null | awk -v me=" + std::to_string(getpid()) +
+                                " 'NR>1 && $2+0 > 50 && $1 != me'");
   j["machine"] = {{"os", m.os},
                   {"cpu", m.cpu},
                   {"physical_cores", m.physical_cores},

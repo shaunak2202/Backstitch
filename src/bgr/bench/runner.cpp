@@ -41,8 +41,10 @@ std::string data_dir() {
 }
 
 // Waits until `t` (steady ns): sleep until 200 us before, then spin. Plain
-// sleeps on macOS overshoot by tens of microseconds, which would show up as
-// latency in a fixed-rate schedule.
+// sleeps on macOS overshoot by a few hundred microseconds; the search loop
+// below keeps that timer slack out of response time (ADR-014). Spinning for
+// longer was tried and made things worse on a mixed P/E-core laptop: more
+// threads at 100% than performance cores pushes searches onto E-cores.
 void wait_until(uint64_t t) {
   for (;;) {
     const uint64_t now = now_ns();
@@ -56,7 +58,8 @@ void wait_until(uint64_t t) {
 
 struct SearchRec {
   uint64_t t_sched;   // scheduled start, ns since run start
-  uint64_t response;  // completion - scheduled start (includes any wait for the thread)
+  uint64_t response;  // completion - reference start (ADR-014): the scheduled start if
+                      // the thread was still busy at that time, else the actual start
   uint64_t service;   // completion - actual start
   uint32_t round;
   uint16_t thread;
@@ -175,9 +178,11 @@ RunResult run_experiment(const RunConfig& c) {
   // Fractions of the initial size resolve to absolute limits here.
   RunConfig rc = c;
   if (c.backlog_frac > 0)
-    rc.engine.backlog_limit = std::max<uint32_t>(1, static_cast<uint32_t>(c.backlog_frac * static_cast<double>(trace.initial.size())));
+    rc.engine.backlog_limit =
+        std::max<uint32_t>(1, static_cast<uint32_t>(c.backlog_frac * static_cast<double>(trace.initial.size())));
   if (c.defer_frac > 0)
-    rc.engine.defer_limit = std::max<uint32_t>(1, static_cast<uint32_t>(c.defer_frac * static_cast<double>(trace.initial.size())));
+    rc.engine.defer_limit =
+        std::max<uint32_t>(1, static_cast<uint32_t>(c.defer_frac * static_cast<double>(trace.initial.size())));
 
   // ---- output directory and metadata ---------------------------------------------------
   res.dir = make_run_dir(c.results_root.empty() ? source_dir() + "/results" : c.results_root, c.name);
@@ -195,6 +200,9 @@ RunResult run_experiment(const RunConfig& c) {
   meta["build_seconds"] = build_seconds;
   meta["ground_truth_seconds"] = gt_seconds;
   write_json(res.dir + "/meta.json", meta);
+  if (!meta["busy_processes"].get<std::string>().empty())
+    std::printf("[run] WARNING: other processes are using CPU before the timed phase; latencies may be skewed:\n%s\n",
+                meta["busy_processes"].get<std::string>().c_str());
 
   // ---- timed phase ---------------------------------------------------------------------
   Engine engine(*idx, rc.engine);
@@ -214,7 +222,7 @@ RunResult run_experiment(const RunConfig& c) {
       std::vector<uint32_t> out;
       const uint64_t interval = c.fixed_rate ? static_cast<uint64_t>(1e9 / c.search_qps_per_thread) : 0;
       uint64_t next = t0 + interval * t / std::max(1u, c.search_threads);
-      uint64_t count = 0;
+      uint64_t count = 0, prev_end = 0;
       while (!stop.load(std::memory_order_relaxed)) {
         if (pause.load(std::memory_order_acquire)) {  // rebuild: searches paused
           paused.fetch_add(1);
@@ -223,14 +231,20 @@ RunResult run_experiment(const RunConfig& c) {
           next = now_ns();  // the paused interval is reported separately, not as latency
           continue;
         }
+        // Busy past the slot = real queueing, counted from the schedule
+        // (coordinated omission). Idle and woken late = timer slack, counted
+        // from the actual start; the lateness is still recorded (t_sched).
+        const bool behind = c.fixed_rate && prev_end > next;
         if (c.fixed_rate) wait_until(next);
-        const uint64_t sched = c.fixed_rate ? next : now_ns();
         const uint64_t start = now_ns();
+        const uint64_t sched = c.fixed_rate ? next : start;
+        const uint64_t ref = behind ? sched : start;
         const uint32_t q = static_cast<uint32_t>((count * c.search_threads + t) % queries.n);
         SearchStats st;
         current.load(std::memory_order_acquire)->search(queries.row(q), c.k, c.L_search, s, out, &st);
         const uint64_t end = now_ns();
-        srecs[t].push_back({sched - t0, end - sched, end - start, round_now.load(std::memory_order_relaxed),
+        prev_end = end;
+        srecs[t].push_back({sched - t0, end - ref, end - start, round_now.load(std::memory_order_relaxed),
                             static_cast<uint16_t>(t),
                             static_cast<uint16_t>(std::min<uint32_t>(st.tombstoned_expanded, 65535))});
         ++count;
@@ -351,9 +365,10 @@ RunResult run_experiment(const RunConfig& c) {
     std::ofstream f(res.dir + "/raw/FORMAT.md");
     f << "# Raw record formats (little-endian)\n\n"
          "search.bin: 32-byte records {u64 t_sched_ns, u64 response_ns, u64 service_ns, u32 round, u16 thread, "
-         "u16 tombstoned_expanded}. t_sched_ns is relative to the start of the timed phase. response = completion - "
-         "scheduled start (fixed-rate mode) and includes time spent behind schedule; service = completion - actual "
-         "start.\n\n"
+         "u16 tombstoned_expanded}. t_sched_ns is the scheduled start relative to the start of the timed phase. "
+         "service = completion - actual start. response = completion - scheduled start when the thread was still "
+         "busy with the previous search at the scheduled time (queueing counts), else completion - actual start "
+         "(OS timer slack does not count); see docs/decisions.md ADR-014.\n\n"
          "updates.bin: 32-byte records {u64 t_sched_ns, u64 service_ns, u64 lag_ns, u32 round, u32 type} with type 0 "
          "= insert, 1 = delete. lag = actual start - scheduled start.\n\n"
          "repairs.csv: one row per repair job; times in ns relative to the start of the timed phase.\n\n"
@@ -372,11 +387,13 @@ RunResult run_experiment(const RunConfig& c) {
         << r.out.prunes << "," << r.out.edges_added << "," << r.out.outs_repaired << "," << r.out.outs_skipped << ","
         << r.thread << "\n";
   }
-  std::vector<uint64_t> resp, serv, del_lat, ins_lat;
+  std::vector<uint64_t> resp, serv, late, del_lat, ins_lat, upd_lag;
   for (const auto& s : all_s) {
     resp.push_back(s.response);
     serv.push_back(s.service);
+    late.push_back(s.response - s.service);  // queueing behind the schedule (0 when the thread was idle)
   }
+  for (const auto& u : urecs) upd_lag.push_back(u.lag);
   for (const auto& u : urecs) (u.type ? del_lat : ins_lat).push_back(u.service);
   uint64_t cheap = 0, careful = 0;
   std::vector<uint64_t> rep_dur;
@@ -398,6 +415,8 @@ RunResult run_experiment(const RunConfig& c) {
         {"p99", pct_us(serv, 99)},
         {"p999", pct_us(serv, 99.9)},
         {"max", pct_us(serv, 100)}}},
+      {"search_queueing_us", {{"p50", pct_us(late, 50)}, {"p99", pct_us(late, 99)}, {"p999", pct_us(late, 99.9)}}},
+      {"update_lag_us", {{"p50", pct_us(upd_lag, 50)}, {"p99", pct_us(upd_lag, 99)}, {"max", pct_us(upd_lag, 100)}}},
       {"delete_us",
        {{"p50", pct_us(del_lat, 50)},
         {"p99", pct_us(del_lat, 99)},
