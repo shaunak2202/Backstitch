@@ -26,3 +26,6 @@ __pycache__/
 
 # Secrets
 .env
+
+# clangd editor index
+.cache/
