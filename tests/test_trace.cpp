@@ -27,8 +27,11 @@ void check_consistent(const Trace& t) {
     }
   // A base row is never live under two labels at once.
   std::set<uint32_t> rows;
-  for (uint32_t l = 0; l < live.size(); ++l)
-    if (live[l]) ASSERT_TRUE(rows.insert(t.label_src[l]).second);
+  for (uint32_t l = 0; l < live.size(); ++l) {
+    if (live[l]) {
+      ASSERT_TRUE(rows.insert(t.label_src[l]).second);
+    }
+  }
 }
 
 }  // namespace

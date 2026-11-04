@@ -30,7 +30,10 @@ class Rng {
     return z ^ (z >> 31);
   }
   // Uniform in [0, n). Lemire's multiply-shift; the tiny bias is irrelevant here.
-  uint64_t below(uint64_t n) { return static_cast<uint64_t>((static_cast<unsigned __int128>(next()) * n) >> 64); }
+  uint64_t below(uint64_t n) {
+    __extension__ typedef unsigned __int128 u128;  // __extension__: GCC -Wpedantic rejects bare __int128
+    return static_cast<uint64_t>((static_cast<u128>(next()) * n) >> 64);
+  }
   double uniform() { return static_cast<double>(next() >> 11) * 0x1.0p-53; }
   double normal();  // Box-Muller, defined in dataset_io.cpp
 
