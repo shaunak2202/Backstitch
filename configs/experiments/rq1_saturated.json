@@ -1,7 +1,7 @@
 {
-  "_comment": "RQ1 under CPU pressure: search threads fill all cores. On a 10-core Apple M4: 7 search + 1 update + 2 workers = 10. At 5000 QPS/thread each thread is ~60% busy (SIFT100K search ~120 µs). inline_9t gives inline the same total core count as background (ADR-015).",
+  "_comment": "RQ1 under CPU pressure: search threads fill all cores. On a 10-core Apple M4: 7 search + 1 update + 2 workers = 10. 2000 QPS/thread (500 µs interval) is sustainable even on M4 efficiency cores (~400 µs/search); previous run at 5000 QPS caused chronic overload on background because E-cores could not keep up with a 200 µs interval. inline_9t gives inline the same total core count as background (ADR-015).",
   "base": {"workload": {"kind": "random_churn"}, "engine": {"trigger": "every_delete", "policy": "routed"},
-           "load": {"search_threads": 7, "search_qps_per_thread": 5000}},
+           "load": {"search_threads": 7, "search_qps_per_thread": 2000}},
   "runs": [
     {"name": "inline", "override": {"engine": {"version": "inline"}}},
     {"name": "background", "override": {"engine": {"version": "background"}}},
