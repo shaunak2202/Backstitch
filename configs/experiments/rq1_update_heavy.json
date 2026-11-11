@@ -1,0 +1,13 @@
+{
+  "_comment": "RQ1 update-heavy: same saturated search load plus 3x update rate (3000 ops/sec -> ~1500 deletes/sec). Inline repair in the update thread cannot keep up at this rate (~2 ms avg repair × 1500/s > 1 core-second), so updates queue and inline's disadvantage should be visible in both delete and search latency.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"trigger": "every_delete", "policy": "routed"},
+           "load": {"search_threads": 7, "search_qps_per_thread": 5000, "update_ops_per_sec": 3000}},
+  "runs": [
+    {"name": "inline", "override": {"engine": {"version": "inline"}}},
+    {"name": "background", "override": {"engine": {"version": "background"}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["inline", "background"], "metrics": "p50,p999,recall,backlog",
+     "out": "rq1_update_heavy.png", "title": "RQ1 update-heavy: inline vs background"}
+  ]
+}
