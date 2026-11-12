@@ -1,0 +1,25 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000603 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "busy_processes": "",
+  "git_commit": "4ce566317af45291d3284af8f0b2450bd2aaafcb",
+  "git_dirty": false,
+  "git_dirty_any": true,
+  "load_avg": [
+    3.99609375,
+    3.06005859375,
+    3.91357421875
+  ],
+  "machine": {
+    "cpu": "Apple M4",
+    "efficiency_cores": 6,
+    "hostname": "Shrecs-Mac.local",
+    "logical_cores": 10,
+    "memory_bytes": 17179869184,
+    "os": "Darwin 24.6.0 arm64",
+    "perf_cores": 4,
+    "physical_cores": 10
+  },
+  "seed": 42,
+  "timestamp_utc": "2026-11-12T00:11:12Z",
+  "top_processes": "  PID  %CPU COMM\n64939  28.5 claude\n74849  13.6 /Applications/Cursor.app/Contents/Frameworks/Cursor Helper (Renderer).app/Contents/MacOS/Cursor Helper (Renderer)\n64219   7.1 /Applications/Cursor.app/Contents/Frameworks/Cursor Helper (Renderer).app/Contents/MacOS/Cursor Helper (Renderer)\n  386   5.5 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 7540   2.3 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.74/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)"
+}

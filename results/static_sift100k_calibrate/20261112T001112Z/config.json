@@ -1,0 +1,19 @@
+{
+  "args": {
+    "Ls": "10,12,15,18,20,25,30,40,50,64",
+    "base": "data/sift1m/base.fvecs",
+    "max-base": "100000",
+    "name": "static_sift100k_calibrate",
+    "queries": "data/sift1m/query.fvecs"
+  },
+  "index": {
+    "L_build": 100,
+    "R": 64,
+    "R_relaxed": 65,
+    "alpha": 1.2000000476837158,
+    "build_passes": 2,
+    "dim": 128,
+    "n": 100000
+  },
+  "threads": 10
+}
