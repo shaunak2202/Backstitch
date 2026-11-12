@@ -1,0 +1,10 @@
+{
+  "_comment": "Smoke profile with L_search=10 (static recall ~0.94 on SIFT100K) so repair quality differences are visible. At L_search=64 recall sits at 0.998-0.999 and all repair strategies look identical.",
+  "dataset": {"base": "data/sift1m/base.fvecs", "max_base": 100000, "queries": "data/sift1m/query.fvecs", "recall_queries": 1000},
+  "workload": {"rounds": 20, "update_frac": 0.01, "init_frac": 0.9},
+  "index": {"R": 64, "R_relaxed": 65, "L_build": 100, "alpha": 1.2},
+  "engine": {"workers": 2, "L_d": 128, "T": 2, "delta_in": 32, "rebuild_every": 5},
+  "load": {"search_threads": 4, "mode": "fixed", "search_qps_per_thread": 500, "L_search": 10, "k": 10,
+           "update_ops_per_sec": 1000},
+  "seed": 42
+}
