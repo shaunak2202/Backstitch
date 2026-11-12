@@ -1,0 +1,13 @@
+{
+  "_comment": "RQ5 tau_risk sweep: at R/8 only ~2% of deletes go to the careful fix. Sweep R/8, R/4, R/2 to see how routing share, recall and repair cost change. Background, every_delete trigger, routed policy.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"version": "background", "trigger": "every_delete", "policy": "routed"}},
+  "runs": [
+    {"name": "tau8",  "override": {"engine": {"tau_risk": 8}}},
+    {"name": "tau16", "override": {"engine": {"tau_risk": 16}}},
+    {"name": "tau32", "override": {"engine": {"tau_risk": 32}}}
+  ],
+  "plots": [
+    {"kind": "sweep", "runs": ["tau8", "tau16", "tau32"], "x": "engine.tau_risk",
+     "metrics": "recall_mean,p999,backlog_end", "out": "rq5_tau_sweep.png", "title": "RQ5: tau_risk sweep"}
+  ]
+}
