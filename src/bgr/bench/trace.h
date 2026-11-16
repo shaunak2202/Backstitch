@@ -52,6 +52,11 @@ struct TraceParams {
   // replacement: variant = x + N(0, sigma²) with sigma chosen so that
   // ||variant - x|| ≈ rho · (median nearest-neighbor distance in the base)
   double rho = 0.5;
+  // replacement (paired mode): if variant_file is non-empty, read pre-computed
+  // variant vectors from this .fbin file instead of generating Gaussian noise.
+  // variant_map is a JSON file mapping base row index → [variant row indices].
+  std::string variant_file;
+  std::string variant_map;
   // drifting: k-means clusters in time order; a window of window_frac of the
   // base slides by update_frac of the window per round
   uint32_t clusters = 64;

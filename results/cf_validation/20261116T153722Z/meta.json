@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000603 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "build_seconds": 3.190316167,
+  "busy_processes": "  954  54.0 /Applications/Cursor.app/Contents/Frameworks/Cursor Helper (Renderer).app/Contents/MacOS/Cursor Helper (Renderer)",
+  "git_commit": "c15066e3730adae77e5e2eb369a787a128caad48",
+  "git_dirty": true,
+  "git_dirty_any": true,
+  "ground_truth_seconds": 0.276003417,
+  "index_cache": "/Users/Lenovo/Projects/Backstitch/data/indexes/9596b1da342f92e8.idx",
+  "index_cached": false,
+  "load_avg": [
+    10.83251953125,
+    10.4599609375,
+    8.890625
+  ],
+  "machine": {
+    "cpu": "Apple M4",
+    "efficiency_cores": 6,
+    "hostname": "Shrecs-Mac.local",
+    "logical_cores": 10,
+    "memory_bytes": 17179869184,
+    "os": "Darwin 24.6.0 arm64",
+    "perf_cores": 4,
+    "physical_cores": 10
+  },
+  "seed": 42,
+  "threads": {
+    "build": 10,
+    "oversubscribed": false,
+    "search": 4,
+    "total_timed": 7,
+    "update": 1,
+    "workers": 2
+  },
+  "timestamp_utc": "2026-11-16T15:37:22Z",
+  "top_processes": "  PID  %CPU COMM\n  954  54.0 /Applications/Cursor.app/Contents/Frameworks/Cursor Helper (Renderer).app/Contents/MacOS/Cursor Helper (Renderer)\n64939  34.2 claude\n  386  27.7 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  955  25.8 /Applications/Cursor.app/Contents/Frameworks/Cursor Helper (Renderer).app/Contents/MacOS/Cursor Helper (Renderer)\n  952  16.7 /Applications/Cursor.app/Contents/Frameworks/Cursor Helper (Renderer).app/Contents/MacOS/Cursor Helper (Renderer)",
+  "trace_file": "/Users/Lenovo/Projects/Backstitch/data/traces/f9131a062cecacc7.trace"
+}
