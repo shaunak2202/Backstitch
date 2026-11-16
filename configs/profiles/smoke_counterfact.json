@@ -1,0 +1,11 @@
+{
+  "_comment": "Smoke profile using CounterFact sentence embeddings (384-d, 15K base, 30K variants). Paired-variant replacement: each deleted fact is replaced by its counterfactual or paraphrase, not Gaussian noise.",
+  "dataset": {"base": "data/counterfact/base.fbin", "max_base": 15000, "queries": "data/counterfact/queries.fvecs", "recall_queries": 1000},
+  "workload": {"kind": "replacement", "rounds": 20, "update_frac": 0.01, "init_frac": 0.9,
+               "variant_file": "data/counterfact/variants.fbin", "variant_map": "data/counterfact/variant_map.json"},
+  "index": {"R": 64, "R_relaxed": 65, "L_build": 100, "alpha": 1.2},
+  "engine": {"workers": 2, "L_d": 128, "T": 2, "delta_in": 32, "rebuild_every": 5},
+  "load": {"search_threads": 4, "mode": "fixed", "search_qps_per_thread": 500, "L_search": 64, "k": 10,
+           "update_ops_per_sec": 1000},
+  "seed": 42
+}
