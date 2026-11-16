@@ -29,6 +29,8 @@ RunConfig parse_run_config(const nlohmann::json& j) {
     get(w, "init_frac", c.trace.init_frac);
     get(w, "update_frac", c.trace.update_frac);
     get(w, "rho", c.trace.rho);
+    get(w, "variant_file", c.trace.variant_file);
+    get(w, "variant_map", c.trace.variant_map);
     get(w, "clusters", c.trace.clusters);
     get(w, "window_frac", c.trace.window_frac);
     get(w, "seed", c.trace.seed);
@@ -92,6 +94,8 @@ nlohmann::json to_json(const RunConfig& c) {
         {"init_frac", c.trace.init_frac},
         {"update_frac", c.trace.update_frac},
         {"rho", c.trace.rho},
+        {"variant_file", c.trace.variant_file},
+        {"variant_map", c.trace.variant_map},
         {"clusters", c.trace.clusters},
         {"window_frac", c.trace.window_frac},
         {"seed", c.trace.seed}}},

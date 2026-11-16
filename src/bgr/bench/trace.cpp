@@ -6,10 +6,13 @@
 #include <cstdio>
 #include <cstring>
 #include <deque>
+#include <fstream>
 #include <numeric>
 #include <stdexcept>
 #include <thread>
 #include <unordered_set>
+
+#include <nlohmann/json.hpp>
 
 #include "bgr/common.h"
 #include "bgr/distance.h"
@@ -135,6 +138,22 @@ double median_nn_distance(const Matrix<float>& base, Rng& rng) {
   return d[d.size() / 2];
 }
 
+// Load a JSON variant map: {"base_row": [variant_row, ...], ...}.
+// Returns a vector indexed by base row, each entry is a list of variant row indices.
+std::vector<std::vector<uint32_t>> load_variant_map(const std::string& path, uint32_t base_n) {
+  std::ifstream f(path);
+  if (!f) throw std::runtime_error("cannot open variant map: " + path);
+  nlohmann::json j;
+  f >> j;
+  std::vector<std::vector<uint32_t>> map(base_n);
+  for (auto& [key, val] : j.items()) {
+    uint32_t base_row = static_cast<uint32_t>(std::stoul(key));
+    if (base_row >= base_n) throw std::runtime_error("variant_map key " + key + " >= base_n " + std::to_string(base_n));
+    for (auto& v : val) map[base_row].push_back(v.get<uint32_t>());
+  }
+  return map;
+}
+
 Trace replacement(const Matrix<float>& base, const TraceParams& p, Rng& rng) {
   Trace t;
   const uint32_t n0 = static_cast<uint32_t>(p.init_frac * base.n);
@@ -147,7 +166,33 @@ Trace replacement(const Matrix<float>& base, const TraceParams& p, Rng& rng) {
     t.initial.push_back(i);
     live.push_back(i);
   }
-  const double sigma = p.rho * median_nn_distance(base, rng) / std::sqrt(static_cast<double>(base.dim));
+
+  const bool paired = !p.variant_file.empty();
+  Matrix<float> variants;
+  std::vector<std::vector<uint32_t>> vmap;
+  std::vector<uint32_t> vmap_cursor;  // next unused variant per base row
+  // Track each label's originating base row so that when a replacement is
+  // itself replaced, we can still look up the right variant pool.
+  std::vector<uint32_t> label_origin;  // label → base row (or -1 if none)
+
+  if (paired) {
+    variants = read_vectors(p.variant_file);
+    if (variants.dim != base.dim)
+      throw std::runtime_error("variant_file dim " + std::to_string(variants.dim) + " != base dim " +
+                               std::to_string(base.dim));
+    vmap = load_variant_map(p.variant_map, base.n);
+    vmap_cursor.resize(base.n, 0);
+  }
+
+  // Initialize origin tracking: initial labels map to their base rows.
+  if (paired) {
+    label_origin.resize(t.label_src.size());
+    for (uint32_t i = 0; i < n0; ++i) label_origin[i] = perm[i];
+  }
+
+  double sigma = 0;
+  if (!paired) sigma = p.rho * median_nn_distance(base, rng) / std::sqrt(static_cast<double>(base.dim));
+
   t.extra.dim = base.dim;
   const size_t per_round = std::max<size_t>(1, static_cast<size_t>(p.update_frac * n0));
   for (uint32_t r = 0; r < p.rounds; ++r) {
@@ -156,13 +201,29 @@ Trace replacement(const Matrix<float>& base, const TraceParams& p, Rng& rng) {
     std::vector<TraceOp> ops;
     for (uint32_t v : victims) {
       const uint32_t src = t.label_src[v];
-      const float* x = src < base.n ? base.row(src) : t.extra.row(src - base.n);
+      // In paired mode, look up the originating base row (survives replacement chains).
+      const uint32_t base_row = paired ? label_origin[v] : (src < base.n ? src : static_cast<uint32_t>(-1));
+
       const uint32_t row = t.extra.n++;
       t.extra.data.resize(static_cast<size_t>(t.extra.n) * base.dim);
       float* y = t.extra.row(row);
-      for (uint32_t j = 0; j < base.dim; ++j) y[j] = x[j] + static_cast<float>(rng.normal() * sigma);
+
+      if (paired && base_row < base.n && !vmap[base_row].empty()) {
+        // Paired mode: pick the next pre-computed variant for this base fact.
+        uint32_t& cursor = vmap_cursor[base_row];
+        uint32_t vidx = vmap[base_row][cursor % vmap[base_row].size()];
+        cursor++;
+        const float* vx = variants.row(vidx);
+        std::memcpy(y, vx, base.dim * sizeof(float));
+      } else {
+        // Gaussian-noise fallback (or non-paired mode).
+        const float* x = src < base.n ? base.row(src) : t.extra.row(src - base.n);
+        for (uint32_t j = 0; j < base.dim; ++j) y[j] = x[j] + static_cast<float>(rng.normal() * sigma);
+      }
+
       const uint32_t label = static_cast<uint32_t>(t.label_src.size());
       t.label_src.push_back(base.n + row);
+      if (paired) label_origin.push_back(base_row);  // propagate origin through chain
       ops.push_back({OpType::Delete, v});
       ops.push_back({OpType::Insert, label});
       live.push_back(label);
