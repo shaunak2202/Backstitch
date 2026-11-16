@@ -1,0 +1,10 @@
+metric,x,y,run
+recall_mean,8,0.9988714285714285,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau8/20261112T011523Z
+recall_mean,16,0.9988428571428568,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau16/20261112T011602Z
+recall_mean,32,0.9992761904761901,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau32/20261112T011641Z
+p999,8,47441.584,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau8/20261112T011523Z
+p999,16,9979.333,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau16/20261112T011602Z
+p999,32,40036.334,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau32/20261112T011641Z
+backlog_end,8,0.0,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau8/20261112T011523Z
+backlog_end,16,0.0,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau16/20261112T011602Z
+backlog_end,32,0.0,/Users/Lenovo/Projects/Backstitch/results/smoke_sift100k_rq5_tau_sweep_tau32/20261112T011641Z
