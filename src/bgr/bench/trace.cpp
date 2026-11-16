@@ -7,12 +7,11 @@
 #include <cstring>
 #include <deque>
 #include <fstream>
+#include <nlohmann/json.hpp>
 #include <numeric>
 #include <stdexcept>
 #include <thread>
 #include <unordered_set>
-
-#include <nlohmann/json.hpp>
 
 #include "bgr/common.h"
 #include "bgr/distance.h"
