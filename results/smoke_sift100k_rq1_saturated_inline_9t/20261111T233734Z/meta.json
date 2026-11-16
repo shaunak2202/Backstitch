@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000603 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "build_seconds": 0.0,
+  "busy_processes": "72091  81.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.74/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)",
+  "git_commit": "30f96cfbca28404ec4a58292c66654b9a30a7233",
+  "git_dirty": false,
+  "git_dirty_any": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/Lenovo/Projects/Backstitch/data/indexes/206b07e811ddf2c4.idx",
+  "index_cached": true,
+  "load_avg": [
+    12.70166015625,
+    6.4931640625,
+    6.1513671875
+  ],
+  "machine": {
+    "cpu": "Apple M4",
+    "efficiency_cores": 6,
+    "hostname": "Shrecs-Mac.local",
+    "logical_cores": 10,
+    "memory_bytes": 17179869184,
+    "os": "Darwin 24.6.0 arm64",
+    "perf_cores": 4,
+    "physical_cores": 10
+  },
+  "seed": 42,
+  "threads": {
+    "build": 10,
+    "oversubscribed": false,
+    "search": 9,
+    "total_timed": 10,
+    "update": 1,
+    "workers": 0
+  },
+  "timestamp_utc": "2026-11-11T23:37:34Z",
+  "top_processes": "  PID  %CPU COMM\n72091  81.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/156.0.8078.74/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n  386  43.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n64939  30.1 claude\n  598  15.8 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome\n72153  10.2 /Users/Lenovo/Projects/Backstitch/build/bgr_run",
+  "trace_file": "/Users/Lenovo/Projects/Backstitch/data/traces/fe9ca475763a80fe.trace"
+}

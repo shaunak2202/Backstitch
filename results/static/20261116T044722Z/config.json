@@ -1,0 +1,22 @@
+{
+  "args": {
+    "L_build": "100",
+    "L_search": "10,20,40,64,100",
+    "R": "64",
+    "alpha": "1.2",
+    "base": "data/counterfact/base.fbin",
+    "k": "10",
+    "queries": "data/counterfact/queries.fvecs",
+    "threads": "4"
+  },
+  "index": {
+    "L_build": 100,
+    "R": 64,
+    "R_relaxed": 65,
+    "alpha": 1.2000000476837158,
+    "build_passes": 2,
+    "dim": 384,
+    "n": 15000
+  },
+  "threads": 4
+}

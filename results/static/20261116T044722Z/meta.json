@@ -1,0 +1,25 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000603 | Release |  -O3 -DNDEBUG  | tsan=OFF asan=OFF native=OFF",
+  "busy_processes": "  506  65.5 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+  "git_commit": "c15066e3730adae77e5e2eb369a787a128caad48",
+  "git_dirty": true,
+  "git_dirty_any": true,
+  "load_avg": [
+    17.80322265625,
+    11.6953125,
+    7.89599609375
+  ],
+  "machine": {
+    "cpu": "Apple M4",
+    "efficiency_cores": 6,
+    "hostname": "Shrecs-Mac.local",
+    "logical_cores": 10,
+    "memory_bytes": 17179869184,
+    "os": "Darwin 24.6.0 arm64",
+    "perf_cores": 4,
+    "physical_cores": 10
+  },
+  "seed": 42,
+  "timestamp_utc": "2026-11-16T04:47:22Z",
+  "top_processes": "  PID  %CPU COMM\n  506  65.5 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores\n  954  45.7 /Applications/Cursor.app/Contents/Frameworks/Cursor Helper (Renderer).app/Contents/MacOS/Cursor Helper (Renderer)\n83148  35.9 /System/Library/Frameworks/Contacts.framework/Support/contactsd\n  725  35.4 /System/Applications/Mail.app/Contents/MacOS/Mail\n98039  29.6 /usr/libexec/PerfPowerServices"
+}
