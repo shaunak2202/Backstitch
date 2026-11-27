@@ -1,0 +1,12 @@
+Chameleon bare-metal node: backstitch
+SSH: cc@129.114.108.25
+
+CPU:  2× Intel Xeon Gold 6126 @ 2.60 GHz (turbo 3.70 GHz)
+      24 physical cores (12 per socket), 48 threads (HT)
+      2 NUMA nodes
+      AVX-512 (avx512f, avx512bw, avx512cd, avx512dq, avx512vl)
+      L1d 768 KiB (24×32 KiB), L2 24 MiB (24×1 MiB), L3 38.5 MiB (2×19.25 MiB)
+RAM:  187 GB (186 GB free)
+Disk: 209 GB (196 GB available)
+Swap: none
+OS:   Linux x86_64
