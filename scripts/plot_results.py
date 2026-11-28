@@ -15,6 +15,7 @@ to the entity, never to its position in a given chart. Line styles are a
 second encoding, and every series is direct-labeled at its last point.
 """
 import argparse
+import fnmatch
 import glob
 import json
 import os
@@ -258,8 +259,11 @@ def readme(args):
         sys.exit("README has no results markers")
     lines = []
     for title, pattern in [("Smoke runs (SIFT100K, development laptop)", "smoke_*"),
+                           ("Full-size runs on the development Mac (shortened, ADR-016)", "full_*_mac_*"),
                            ("Full runs (Linux)", "full_*")]:
         dirs = sorted(d for d in glob.glob(os.path.join(ROOT, "results", pattern)) if os.path.isdir(d))
+        if pattern == "full_*":  # the Mac runs have their own section
+            dirs = [d for d in dirs if not fnmatch.fnmatch(os.path.basename(d), "full_*_mac_*")]
         lines.append("### %s\n" % title)
         runs = []
         for d in dirs:
