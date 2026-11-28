@@ -1,0 +1,9 @@
+{
+  "_comment": "3-round check of the inline update rate before rq1_main_eqrate (ADR-017): rq1_main_eqthreads' inline and inline_eqthreads with update_ops_per_sec = 800. If either reaches < 95% of 800 (ops / (round span - probe)), rq1_main_eqrate uses 700.",
+  "base": {"workload": {"kind": "random_churn", "rounds": 3}, "engine": {"trigger": "every_delete", "policy": "routed", "workers": 4},
+           "load": {"search_threads": 8, "update_ops_per_sec": 800}},
+  "runs": [
+    {"name": "inline", "override": {"engine": {"version": "inline"}}},
+    {"name": "inline_eqthreads", "override": {"engine": {"version": "inline"}, "load": {"search_threads": 12}}}
+  ]
+}

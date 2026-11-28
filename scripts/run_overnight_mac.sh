@@ -6,11 +6,17 @@
 #
 #   nohup scripts/run_overnight_mac.sh > build/logs/overnight.log 2>&1 &
 #
+# Other batches pass their runs as arguments, one "experiment run" pair per
+# argument, and may set STATUS to a separate status file:
+#
+#   STATUS=build/logs/final_status.tsv nohup scripts/run_overnight_mac.sh \
+#     "rq1_main_eqrate inline" "rq2_debt B2pct" > build/logs/final.log 2>&1 &
+#
 # Before each timed run it waits (up to BUSY_WAIT_S) until no other process is
 # above BUSY_PCT CPU; if the machine never quiets down the run goes ahead and is
 # flagged busy. At the end every busy run is rerun once (new timestamped
 # directory; nothing is overwritten). A failed run stops the batch.
-# Per-run status: build/logs/overnight_status.tsv.
+# Per-run status: $STATUS (default build/logs/overnight_status.tsv).
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -25,7 +31,7 @@ PROFILE=configs/profiles/full_sift1m_mac.json
 PAUSE_S=${PAUSE_S:-120}
 BUSY_PCT=${BUSY_PCT:-20}
 BUSY_WAIT_S=${BUSY_WAIT_S:-600}
-STATUS=build/logs/overnight_status.tsv
+STATUS=${STATUS:-build/logs/overnight_status.tsv}
 RUNS=(
   "rq1_main_eqthreads inline"
   "rq1_main_eqthreads background"
@@ -35,6 +41,7 @@ RUNS=(
   "rq1_update_heavy_eqthreads background"
   "rq1_update_heavy_eqthreads inline_eqthreads"
 )
+[ $# -gt 0 ] && RUNS=("$@")
 mkdir -p build/logs
 [ -f "$STATUS" ] || printf "pass\texperiment\trun\tstart_utc\tseconds\texit\tbusy\tbusy_processes\n" > "$STATUS"
 
