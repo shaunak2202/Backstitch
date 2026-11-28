@@ -251,6 +251,15 @@ def fmt(v, digits=1):
     return "TBD" if v is None else ("%.*f" % (digits, v))
 
 
+def achieved_update_rate(run):
+    """Update ops per second of update-phase time: round ops / (round span - round-end probe)."""
+    if run.rounds is None:
+        return None
+    r = run.rounds[run.rounds["ops"] > 0]
+    t = (r["t_end_s"] - r["t_start_s"] - r["probe_seconds"]).sum()
+    return r["ops"].sum() / t if t > 0 else None
+
+
 def readme(args):
     path = args.readme
     text = open(path).read()
@@ -264,6 +273,7 @@ def readme(args):
         dirs = sorted(d for d in glob.glob(os.path.join(ROOT, "results", pattern)) if os.path.isdir(d))
         if pattern == "full_*":  # the Mac runs have their own section
             dirs = [d for d in dirs if not fnmatch.fnmatch(os.path.basename(d), "full_*_mac_*")]
+        dirs = [d for d in dirs if "_calib_" not in os.path.basename(d)]  # short rate checks, not results
         lines.append("### %s\n" % title)
         runs = []
         for d in dirs:
@@ -276,16 +286,17 @@ def readme(args):
             lines.append("TBD: no saved runs yet.\n")
             continue
         lines.append("| run | version | trigger | policy | workers | P50 search (µs) | P99.9 search (µs) | "
-                     "P99 delete (µs) | mean recall | min recall | backlog at end | machine |")
-        lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+                     "P99 delete (µs) | mean recall | min recall | backlog at end | updates/s achieved / configured | machine |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in runs:
             s, e = r.summary, r.config["engine"]
-            lines.append("| `%s` | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            lines.append("| `%s` | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s / %s | %s |" % (
                 os.path.relpath(r.dir, ROOT), e["version"], e["trigger"], e["policy"],
                 e["workers"] if e["version"] == "background" else "-",
                 fmt(s["search_response_us"]["p50"]), fmt(s["search_response_us"]["p999"]),
                 fmt(s["delete_us"]["p99"]), fmt(s["recall_mean"], 4), fmt(s["recall_min"], 4),
-                s["backlog_at_end"], r.meta["machine"]["cpu"]))
+                s["backlog_at_end"], fmt(achieved_update_rate(r), 0), fmt(r.config["load"]["update_ops_per_sec"], 0),
+                r.meta["machine"]["cpu"]))
         lines.append("")
     static_dirs = sorted(glob.glob(os.path.join(ROOT, "results", "static_*")))
     lines.append("### Static index (Phase 1 check)\n")
