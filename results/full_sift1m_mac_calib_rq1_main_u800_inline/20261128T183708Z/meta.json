@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG -mcpu=native | tsan=OFF asan=OFF native=ON",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "681da34528858b1c0617d29aeb3d9f7f4bd38dd7",
+  "git_dirty": false,
+  "git_dirty_any": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/75184060989e9cc6.idx",
+  "index_cached": true,
+  "load_avg": [
+    2.35205078125,
+    2.51318359375,
+    2.36376953125
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 27.2.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 8,
+    "total_timed": 9,
+    "update": 1,
+    "workers": 0
+  },
+  "timestamp_utc": "2026-11-28T18:37:08Z",
+  "top_processes": "  PID  %CPU COMM\n67794  60.1 /Users/shaunak/Projects/Backstitch/build/bgr_run\n16849   6.1 /usr/sbin/bluetoothd\n  753   4.6 /usr/sbin/coreaudiod\n67793   3.3 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python\n 1014   2.1 /usr/libexec/sharingd",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/90f607bf2cacd9d2.trace"
+}
