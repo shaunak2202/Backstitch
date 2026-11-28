@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG -mcpu=native | tsan=OFF asan=OFF native=ON",
+  "build_seconds": 0.0,
+  "busy_processes": " 4030  50.9 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+  "git_commit": "a94f941d9fcd0002e849bfca975603e7757c482e",
+  "git_dirty": false,
+  "git_dirty_any": false,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/75184060989e9cc6.idx",
+  "index_cached": true,
+  "load_avg": [
+    13.81005859375,
+    7.87841796875,
+    5.56298828125
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 27.2.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 11,
+    "total_timed": 12,
+    "update": 1,
+    "workers": 0
+  },
+  "timestamp_utc": "2026-11-28T01:55:38Z",
+  "top_processes": "  PID  %CPU COMM\n20223  52.0 ./build/bgr_run\n 4030  50.9 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService\n  753   4.9 /usr/sbin/coreaudiod\n 2241   4.7 /Applications/Stats.app/Contents/MacOS/Stats\n16849   4.5 /usr/sbin/bluetoothd",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/90f607bf2cacd9d2.trace"
+}

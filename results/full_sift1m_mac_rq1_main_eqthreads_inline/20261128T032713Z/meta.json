@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG -mcpu=native | tsan=OFF asan=OFF native=ON",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "a94f941d9fcd0002e849bfca975603e7757c482e",
+  "git_dirty": true,
+  "git_dirty_any": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/f7188b3135ae4ab8.idx",
+  "index_cached": true,
+  "load_avg": [
+    1.83740234375,
+    5.732421875,
+    6.1904296875
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 27.2.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 8,
+    "total_timed": 9,
+    "update": 1,
+    "workers": 0
+  },
+  "timestamp_utc": "2026-11-28T03:27:13Z",
+  "top_processes": "  PID  %CPU COMM\n26000  55.3 /Users/shaunak/Projects/Backstitch/build/bgr_run\n 2241   7.8 /Applications/Stats.app/Contents/MacOS/Stats\n  610   5.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  753   5.0 /usr/sbin/coreaudiod\n25999   3.9 /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/194a1139a753a63a.trace"
+}

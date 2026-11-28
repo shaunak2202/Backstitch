@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG -mcpu=native | tsan=OFF asan=OFF native=ON",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "a94f941d9fcd0002e849bfca975603e7757c482e",
+  "git_dirty": true,
+  "git_dirty_any": true,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/75184060989e9cc6.idx",
+  "index_cached": true,
+  "load_avg": [
+    4.4541015625,
+    6.20654296875,
+    5.3447265625
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 27.2.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 7,
+    "total_timed": 12,
+    "update": 1,
+    "workers": 4
+  },
+  "timestamp_utc": "2026-11-28T01:58:50Z",
+  "top_processes": "  PID  %CPU COMM\n20648  55.0 ./build/bgr_run\n 1112  26.3 /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter\n  610  18.3 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  753   5.5 /usr/sbin/coreaudiod\n 2241   3.6 /Applications/Stats.app/Contents/MacOS/Stats",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/90f607bf2cacd9d2.trace"
+}

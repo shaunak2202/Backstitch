@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG -mcpu=native | tsan=OFF asan=OFF native=ON",
+  "build_seconds": 51.125374125,
+  "busy_processes": "",
+  "git_commit": "a94f941d9fcd0002e849bfca975603e7757c482e",
+  "git_dirty": false,
+  "git_dirty_any": false,
+  "ground_truth_seconds": 5.331639417,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/75184060989e9cc6.idx",
+  "index_cached": false,
+  "load_avg": [
+    16.8583984375,
+    7.884765625,
+    5.49755859375
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 27.2.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 7,
+    "total_timed": 12,
+    "update": 1,
+    "workers": 4
+  },
+  "timestamp_utc": "2026-11-28T01:55:15Z",
+  "top_processes": "  PID  %CPU COMM\n20081  17.4 ./build/bgr_run\n 1122   7.7 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd\n 1033   7.0 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd\n  753   3.4 /usr/sbin/coreaudiod\n18039   1.3 /Applications/WhatsApp.app/Contents/MacOS/WhatsApp",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/90f607bf2cacd9d2.trace"
+}
