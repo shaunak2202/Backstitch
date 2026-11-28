@@ -1,0 +1,58 @@
+{
+  "dataset": {
+    "base": "data/sift1m/base.fvecs",
+    "max_base": 0,
+    "queries": "data/sift1m/query.fvecs",
+    "recall_queries": 1000
+  },
+  "engine": {
+    "C_s": 64,
+    "L_d": 128,
+    "T": 2,
+    "backlog_frac": 0.0,
+    "backlog_limit": 1,
+    "defer_frac": 0.0,
+    "defer_limit": 0,
+    "delta_in": 32,
+    "locate": "local",
+    "policy": "routed",
+    "rebuild_every": 10,
+    "tau_risk": 0,
+    "tau_trig": 0,
+    "trigger": "every_delete",
+    "version": "inline",
+    "workers": 4
+  },
+  "index": {
+    "L_build": 100,
+    "R": 64,
+    "R_relaxed": 65,
+    "alpha": 1.2000000476837158,
+    "build_passes": 2,
+    "build_threads": 0
+  },
+  "load": {
+    "L_search": 64,
+    "allow_oversubscribe": false,
+    "k": 10,
+    "mode": "fixed",
+    "search_qps_per_thread": 500.0,
+    "search_threads": 8,
+    "settle_seconds": 0.0,
+    "update_ops_per_sec": 800.0
+  },
+  "name": "full_sift1m_mac_rq1_main_eqrate_inline",
+  "seed": 42,
+  "workload": {
+    "clusters": 64,
+    "init_frac": 0.9,
+    "kind": "random_churn",
+    "rho": 0.5,
+    "rounds": 30,
+    "seed": 42,
+    "update_frac": 0.01,
+    "variant_file": "",
+    "variant_map": "",
+    "window_frac": 0.5
+  }
+}

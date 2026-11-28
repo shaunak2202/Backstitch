@@ -1,0 +1,38 @@
+{
+  "build_flags": "AppleClang 17.0.0.17000404 | Release |  -O3 -DNDEBUG -mcpu=native | tsan=OFF asan=OFF native=ON",
+  "build_seconds": 0.0,
+  "busy_processes": "",
+  "git_commit": "8d90013cde0c78316d960844691db17553c7be2a",
+  "git_dirty": false,
+  "git_dirty_any": false,
+  "ground_truth_seconds": 0.0,
+  "index_cache": "/Users/shaunak/Projects/Backstitch/data/indexes/f7188b3135ae4ab8.idx",
+  "index_cached": true,
+  "load_avg": [
+    3.74267578125,
+    2.8642578125,
+    2.4765625
+  ],
+  "machine": {
+    "cpu": "Apple M5 Pro",
+    "efficiency_cores": 10,
+    "hostname": "MacBook-Pro-2.local",
+    "logical_cores": 15,
+    "memory_bytes": 25769803776,
+    "os": "Darwin 27.2.0 arm64",
+    "perf_cores": 5,
+    "physical_cores": 15
+  },
+  "seed": 42,
+  "threads": {
+    "build": 15,
+    "oversubscribed": false,
+    "search": 8,
+    "total_timed": 13,
+    "update": 1,
+    "workers": 4
+  },
+  "timestamp_utc": "2026-11-28T18:56:07Z",
+  "top_processes": "  PID  %CPU COMM\n68886  67.2 /Users/shaunak/Projects/Backstitch/build/bgr_run\n  610  10.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 2241   7.5 /Applications/Stats.app/Contents/MacOS/Stats\n16849   6.1 /usr/sbin/bluetoothd\n  753   5.2 /usr/sbin/coreaudiod",
+  "trace_file": "/Users/shaunak/Projects/Backstitch/data/traces/194a1139a753a63a.trace"
+}
