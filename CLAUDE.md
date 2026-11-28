@@ -66,7 +66,12 @@ For the main comparison (RQ1), `inline` and `background` use the same router pol
 
 ## Hardware
 
-The development machine is an Apple Silicon MacBook Air. It is fanless (it throttles on long runs), mixes performance and efficiency cores, and does not allow thread pinning, so tail latencies measured on it are noisy. Use it for development and smoke runs. Final latency runs go on a Linux machine, so keep the build portable (no x86-only intrinsics without a fallback) and record the machine with every result. Keep total threads at or below the physical core count.
+Two development Macs appear in `results/` (each run's `meta.json` names its machine):
+
+- **Apple M5 Pro MacBook Pro** (this machine): 15 physical cores, 24 GB. macOS reports 5 "Super" cores and 10 "Performance" cores; `meta.json` records them as `perf_cores: 5`, `efficiency_cores: 10` (ADR-016). It ran `static_sift1m`, `delete10_sift100k`, `locate_sweep_sift100k`, the other `smoke_sift100k_*` runs and every `full_sift1m_mac_*` run.
+- **Apple M4** (10 cores: 4 performance + 6 efficiency, 16 GB): ran all `smoke_sift100k_lowrecall_*` runs, every `smoke_sift100k_rq1_saturated_*` and `rq1_update_heavy_*` run, the `smoke_sift100k_rq5_tau_sweep_*` runs, `static`, `static_sift100k_calibrate` and `cf_validation`. `rq1_saturated.json` is sized for it (ADR-015).
+
+Both mix two core tiers and do not allow thread pinning, so tail latencies measured on them are noisy, and which tier a thread lands on varies run to run. Use them for development, smoke runs and the shortened SIFT1M pass. Final latency runs go on a Linux machine, so keep the build portable (no x86-only intrinsics without a fallback) and record the machine with every result. Keep total threads at or below the physical core count.
 
 ## Team split (from the plan)
 
