@@ -1,0 +1,18 @@
+{
+  "_comment": "RQ1 main (same base as rq1_main.json) plus an equal-thread inline control: inline_eqthreads raises search threads by the number of background workers, so inline and background use the same total threads. Written for profiles with 8 search threads and 4 workers (full_sift1m, full_sift1m_mac): background = 8 search + 1 update + 4 workers = 13, inline_eqthreads = 12 search + 1 update = 13. rebuild is left out (recall reference, not a latency competitor). See ADR-016; the same idea as inline_9t in rq1_saturated.json.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"trigger": "every_delete", "policy": "routed", "workers": 4},
+           "load": {"search_threads": 8}},
+  "runs": [
+    {"name": "inline", "override": {"engine": {"version": "inline"}}},
+    {"name": "background", "override": {"engine": {"version": "background"}}},
+    {"name": "inline_eqthreads", "override": {"engine": {"version": "inline"}, "load": {"search_threads": 12}}},
+    {"name": "lazy_only", "override": {"engine": {"version": "lazy_only"}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["inline", "background"], "metrics": "p999,recall", "out": "headline.png",
+     "title": "Inline vs background repair: P99.9 search latency and recall"},
+    {"kind": "timeline", "runs": ["inline", "background", "inline_eqthreads", "lazy_only"],
+     "metrics": "p50,p999,recall,backlog", "label": "name", "out": "rq1_main_eqthreads.png",
+     "title": "RQ1 main: inline, background, equal-thread inline, lazy-only"}
+  ]
+}

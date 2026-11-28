@@ -1,0 +1,16 @@
+{
+  "_comment": "RQ1 update-heavy (same base as rq1_update_heavy.json: 7 search threads, 3000 update ops/sec) plus an equal-thread inline control. With 4 workers: background = 7 + 1 + 4 = 12 threads, inline_eqthreads = 11 + 1 = 12. search_qps_per_thread is calibrated for SIFT1M on the Mac (ADR-016) and is the same for every run.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"trigger": "every_delete", "policy": "routed", "workers": 4},
+           "load": {"search_threads": 7, "search_qps_per_thread": 2000, "update_ops_per_sec": 3000}},
+  "runs": [
+    {"name": "inline", "override": {"engine": {"version": "inline"}}},
+    {"name": "background", "override": {"engine": {"version": "background"}}},
+    {"name": "inline_eqthreads", "override": {"engine": {"version": "inline"}, "load": {"search_threads": 11}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["inline", "background"], "metrics": "p50,p999,recall,backlog",
+     "out": "rq1_update_heavy.png", "title": "RQ1 update-heavy: inline vs background"},
+    {"kind": "timeline", "runs": ["inline", "background", "inline_eqthreads"], "metrics": "p50,p999,recall,backlog",
+     "label": "name", "out": "rq1_update_heavy_eqthreads.png", "title": "RQ1 update-heavy: with equal-thread inline"}
+  ]
+}
