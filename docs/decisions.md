@@ -46,8 +46,16 @@ Search threads run open-loop at a fixed rate. Measuring every search from its sc
 
 The same investigation found a stray process (a hung Apple-clang ASan stress binary, see ADR-013) spinning one core for over an hour, during the static SIFT1M sweep and the first smoke suite. Those runs were redone after killing it, and every run now records the load average and the top CPU consumers at its start, and warns if the 1-minute load average is above 2.
 
+## ADR-015 Equal-thread inline control in `rq1_saturated` (`inline_9t`)
+*(Written down on 2026-11-28; the experiment file and its runs date from 2026-11-11/12. This entry records what the config and the runs' meta.json show.)*
+
+`rq1_saturated.json` tests RQ1 when the search threads fill the machine. It was written for, and all of its runs so far come from, a 10-core Apple M4 (4 performance + 6 efficiency cores, 16 GB; `results/smoke_sift100k_rq1_saturated_*` and `results/smoke_sift100k_lowrecall_rq1_saturated_*`). With the smoke profile's 2 workers, background uses 7 search + 1 update + 2 workers = 10 threads, one per core, but inline only 7 + 1 = 8, leaving two cores idle. Inline then gets more CPU per thread than background, which favors inline on search latency for a reason that has nothing to do with where repair runs.
+
+**Decision.** Add a third run, `inline_9t`: inline with search threads raised by W = 2 (9 search + 1 update = 10), so inline and background run the same total number of threads on the same cores. `inline` (7 search) stays, so both comparisons are available: same search load (`inline` vs `background`) and same total threads (`inline_9t` vs `background`). The search rate per thread is 2000/s (500 µs interval), lowered from 5000 because at 5000 background was chronically overloaded: M4 efficiency cores take about 400 µs per search and could not keep a 200 µs interval.
+
+**Consequence.** `inline_9t` offers 9/7 of the search load of the other two runs, so its search latencies compare at equal threads, not equal search load. ADR-016 applies the same idea to SIFT1M (`inline_eqthreads`).
+
 ## ADR-016 SIFT1M RQ1 on the development Mac: thread counts, equal-thread controls, update-heavy rate
-(ADR-015, cited by `rq1_saturated.json` for `inline_9t`, has no entry in this log yet; this entry is numbered after it.)
 
 **Machine.** Apple M5 Pro MacBook Pro (Mac17,9), 24 GB. 15 physical cores in two tiers: macOS reports 5 "Super" cores (fastest) and 10 "Performance" cores (slower); there is no efficiency tier on this chip. macOS cannot pin threads, so which tier a thread gets varies run to run, and most threads in every run below land on the slower tier.
 
@@ -69,3 +77,4 @@ The same investigation found a stray process (a hung Apple-clang ASan stress bin
 **Update-heavy search rate: kept at 2000 searches/s per thread.** The rate was tuned on SIFT100K, so we ran 3-round calibrations of update-heavy background and `inline_eqthreads` on SIFT1M (`results/calib_full_sift1m_mac_update_heavy_*`) with the rule: if search queueing P99 exceeds search service P99, lower the rate. At 2000, 1000 and 500 searches/s per thread, both versions had queueing P99 = 0 µs against service P99 of 213–369 µs, except the first background run at 2000 (`.../background_q2000/20261128T015515Z`): queueing P99 41.7 ms against service P99 0.32 ms. That run's queueing came from a single ~120 ms window (t ≈ 9.54 s) in which all seven search threads, the update thread and three of the four workers stalled together, while one cheap repair on worker 2 took 140 ms (median 1 ms). The repeat at 2000 (`.../20261128T015820Z`) had no stall (queueing P99 0, response P99.9 338 µs), and lowering the rate did not change queueing, so the stall was not caused by load and lowering the rate would not remove it. We therefore kept 2000 for every version. The stall's cause (an OS-level pause, or a lock convoy around a node near the frozen start node that every greedy search passes) is open; finding out needs lock-hold instrumentation, which is a code change.
 
 **Calibration also showed** that inline sustains only about 1000–1150 update ops/s on SIFT1M (update lag P50 4–6 s), well below the configured 2000 (rq1_main) and 3000 (update-heavy), so inline rounds take about twice as long as background rounds. Report achieved against configured update rate next to latency.
+
