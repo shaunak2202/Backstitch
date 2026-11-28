@@ -1,0 +1,17 @@
+{
+  "_comment": "RQ1 main at equal update rate: rq1_main_eqthreads (same base, same equal-thread inline control) with update_ops_per_sec = 800 for every version, so inline and background do the same updates alongside the same searches. 800 is set from the 3-round check in calib_rq1_main_u800.json (inline and inline_eqthreads reached 100% of 800). See ADR-017. lazy_only and rebuild are left out: this file compares where repair runs; the recall references are in rq1_main_eqthreads.",
+  "base": {"workload": {"kind": "random_churn"}, "engine": {"trigger": "every_delete", "policy": "routed", "workers": 4},
+           "load": {"search_threads": 8, "update_ops_per_sec": 800}},
+  "runs": [
+    {"name": "inline", "override": {"engine": {"version": "inline"}}},
+    {"name": "background", "override": {"engine": {"version": "background"}}},
+    {"name": "inline_eqthreads", "override": {"engine": {"version": "inline"}, "load": {"search_threads": 12}}}
+  ],
+  "plots": [
+    {"kind": "timeline", "runs": ["inline", "background"], "metrics": "p999,recall", "out": "headline_eqrate.png",
+     "title": "Inline vs background repair at equal update rate: P99.9 search latency and recall"},
+    {"kind": "timeline", "runs": ["inline", "background", "inline_eqthreads"],
+     "metrics": "p50,p999,recall,backlog", "label": "name", "out": "rq1_main_eqrate.png",
+     "title": "RQ1 main at 800 updates/s: inline, background, equal-thread inline"}
+  ]
+}

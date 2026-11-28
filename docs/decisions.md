@@ -78,3 +78,11 @@ The same investigation found a stray process (a hung Apple-clang ASan stress bin
 
 **Calibration also showed** that inline sustains only about 1000–1150 update ops/s on SIFT1M (update lag P50 4–6 s), well below the configured 2000 (rq1_main) and 3000 (update-heavy), so inline rounds take about twice as long as background rounds. Report achieved against configured update rate next to latency.
 
+## ADR-017 RQ1 at equal update rate on SIFT1M: 800 updates/s for every version
+**Problem.** In `rq1_main_eqthreads` (ADR-016) every version was offered 2000 updates/s, but inline repairs on the update thread and only achieved about 880/s over the run, while background achieved the full 2000. Background therefore did about 2.3x more updates alongside the same searches, so the search-latency comparison was not at equal work.
+
+**Decision.** `rq1_main_eqrate.json` is `rq1_main_eqthreads` (inline, background, `inline_eqthreads`) with `update_ops_per_sec` set to the same value for every version, at a rate inline can sustain. Rule fixed beforehand: run a 3-round check at 800/s (`calib_rq1_main_u800.json`, inline and `inline_eqthreads`); if either reaches less than 95% of 800, use 700. Achieved rate = round ops / (round span − round-end probe time), summed over rounds.
+
+**Check result** (`results/full_sift1m_mac_calib_rq1_main_u800_*`, 2026-11-28, AC power, no busy process): inline 800/s and `inline_eqthreads` 800/s in each of the 3 rounds (100%), update lag P50 0 and 22 µs. **Rate: 800.**
+
+**Caveat, known before the runs.** Inline's capacity falls as rounds go on: in last night's saturated inline run (`results/full_sift1m_mac_rq1_main_eqthreads_inline/20261128T032713Z`, offered 2000) the per-round achieved rate went from 1362/s in round 1 to 795–807/s in rounds 25–30. A 3-round check only sees the fast early rounds, so at 800 inline is expected to run at its limit near the end of 30 rounds and may fall slightly behind there (update lag rising). The report gives achieved against configured rate per run and per round so this is visible; a rate with headroom over the whole run would be about 700. The 100-round Linux runs need the check done over the full run length, not 3 rounds.
