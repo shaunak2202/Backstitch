@@ -70,7 +70,7 @@ The headline result is one chart: P99.9 search latency over time for inline repa
 
 ## Implementation plan
 
-The core system takes about 8 weeks for two people, written in C++ or Rust so tail latency under concurrent threads is measured honestly. (Decision for this repo: C++20. See `CLAUDE.md`.)
+The core system takes about 8 weeks for two people, written in C++ or Rust so tail latency under concurrent threads is measured honestly. (Decision for this repo: C++20.)
 
 The two halves meet at one interface: the pipeline calls repair(node) and the router decides which fix runs. Start the concurrency stress tests in week 3, before the pipeline is finished.
 

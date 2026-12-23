@@ -2,6 +2,10 @@
 
 Backstitch is an in-memory graph vector index (Vamana, from FreshDiskANN) where a delete only marks the node and returns, and every structural repair runs in background worker threads. It combines SPFresh's foreground/background split, a connectivity-aware trigger motivated by CONDA's in-degree analysis, CONDA's scan-free local search to find a deleted node's in-neighbors, Greator's cheap neighbor replacement (SALC) and Wolverine++'s careful in-edge repair, with a router that picks the cheap or careful fix per delete. The headline experiment compares P99.9 search latency over time, with recall beside it, for the same index and workload with inline repair versus background repair. The claim under test: background repair stays flat with no loss in recall. CS 594 Vector Databases, UIC, Fall 2026.
 
+Built by Shaunak Khedekar and Shreyas Ravindra Chougule at the University of Illinois Chicago.
+
+**Main result so far:** on SIFT1M at the same update rate, background repair cuts P99 delete latency from about 6 ms to 12.5 µs with the same recall. It does not lower search tail latency on our laptop, because inline repair was not causing spikes there. See [`docs/findings.md`](docs/findings.md).
+
 ## Architecture
 
 ```mermaid
@@ -183,7 +187,7 @@ TBD: no saved runs yet.
 | `tests/` | GoogleTest unit tests and `stress.cpp` |
 | `configs/` | `profiles/` (dataset and load) × `experiments/` (one file per research question) |
 | `scripts/` | Downloads, experiment orchestration, plots, `run_all.sh` |
-| `docs/` | Plan, paper-accurate pseudocode, design, decision log |
+| `docs/` | Findings, design, decision log, pseudocode, original plan |
 
 ## Limitations
 
@@ -198,4 +202,4 @@ TBD: no saved runs yet.
 
 - A disk-based pipeline using Greator's page-local writes, so background repair touches only the affected pages.
 - Fused replace operations for agent memory: a delete and a close insert handled as one repair job.
-- The text-fact replacement workload (embedded facts and their edited variants) and 10M-scale runs; see `STATUS.md` for the plan.
+- The text-fact replacement workload (embedded facts and their edited variants) and 10M-scale runs; not started yet.

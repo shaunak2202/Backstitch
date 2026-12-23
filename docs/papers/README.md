@@ -1,6 +1,6 @@
 # Papers
 
-Put the PDFs here before starting Claude Code. They are in the CS 531 project on claude.ai. PDFs are gitignored, so they never get committed.
+The papers this project builds on. The PDFs are gitignored; download them from the publishers.
 
 | File | Paper | Used for |
 |---|---|---|

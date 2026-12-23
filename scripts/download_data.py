@@ -29,7 +29,7 @@ TEXMEX = "ftp://ftp.irisa.fr/local/texmex/corpus/"
 DEEP = "https://storage.yandexcloud.net/yandex-research/ann-datasets/DEEP/"
 DEEP_ROWS = 1_000_000
 DEEP_DIM = 96
-MAX_BYTES = 2 * 1024**3  # CLAUDE.md rule 9: ask before anything over 2 GB
+MAX_BYTES = 2 * 1024**3  # refuse anything over 2 GB
 
 
 def fetch(url, dest, byte_range=None, expect_max=MAX_BYTES):

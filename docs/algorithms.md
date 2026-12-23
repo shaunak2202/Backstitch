@@ -112,7 +112,7 @@ The paper's two goals here (§4.1 G3): "affected nodes for deletion must be iden
 
 "CONDA implements lazy deletion by encoding deletion status directly in the node vector using a sentinel value … if the sentinel is detected, the edge is removed from the adjacency list." Freed locations go to a pool and are reused by later inserts.
 
-**Our use:** a separate tombstone flag; searches never remove edges; no slot reuse in v1. See `CLAUDE.md` "Known deviations".
+**Our use:** a separate tombstone flag; searches never remove edges; no slot reuse in v1. See ADR-002 in `docs/decisions.md`.
 
 ### 2.3 Concurrency control (§4.5.3)
 

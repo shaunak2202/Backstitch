@@ -12,7 +12,7 @@ CONDA §4.5.2 stores the delete mark as a sentinel in the vector, drops stale ed
 The plan says "CONDA decides when". The full paper repairs every delete immediately (Alg. 4 runs per delete; §5.1.3) and has no deferral rule. What it does give is the in-degree analysis of §3.2: isolated nodes (in-degree 0) and antihubs (in-degree ≤ R/8) hurt recall. Our `indegree` trigger and the router's "at risk" test use that threshold. The report should say the trigger is *motivated by* CONDA's analysis, not taken from it.
 
 ## ADR-004 Inline uses the same router as background in RQ1
-The plan's version table says inline is "Wolverine-style". CLAUDE.md says inline and background use the same router for RQ1 so the only difference is where repair runs. We follow CLAUDE.md for the main config and add a second RQ1 config with `careful_only` for both versions, which matches the table literally.
+The plan's version table says inline is "Wolverine-style". For RQ1, inline and background use the same router instead, so the only difference is where repair runs. That is the main config. We also add a second RQ1 config with `careful_only` for both versions, which matches the table literally.
 
 ## ADR-005 Frozen start node
 FreshDiskANN's implementation searches from a frozen point that is never deleted. We do the same: slot 0 holds a copy of the initial medoid, is never returned or deleted, and is repaired like any live node. This avoids special cases for "the entry point was deleted".

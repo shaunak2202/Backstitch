@@ -1,5 +1,5 @@
 {
-  "_comment": "RQ1: does background repair keep tail latency flat under constant deletes, with recall equal to inline? inline and background use the same router (CLAUDE.md, ADR-004); lazy_only and rebuild are the lower and upper references.",
+  "_comment": "RQ1: does background repair keep tail latency flat under constant deletes, with recall equal to inline? inline and background use the same router (ADR-004); lazy_only and rebuild are the lower and upper references.",
   "base": {"workload": {"kind": "random_churn"}, "engine": {"trigger": "every_delete", "policy": "routed"}},
   "runs": [
     {"name": "inline", "override": {"engine": {"version": "inline"}}},

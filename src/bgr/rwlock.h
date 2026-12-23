@@ -86,7 +86,7 @@ class ExclusiveGuard {
 };
 
 // Exclusive locks on several nodes, always taken in ascending id order
-// (CLAUDE.md). The current code never needs more than one node lock at a time
+// (docs/design.md). The current code never needs more than one node lock at a time
 // (ADR-007); this exists for code that must, and is tested.
 template <class LockArray>
 class LockSet {

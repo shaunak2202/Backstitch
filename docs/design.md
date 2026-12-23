@@ -2,6 +2,18 @@
 
 How Backstitch is put together. Algorithms are in `docs/algorithms.md`; the reasons behind non-obvious choices are in `docs/decisions.md` (ADR numbers in brackets).
 
+## Rules
+
+Code comments and the other docs refer to these by number.
+
+1. No hand-written numbers. Results in the docs come from a saved run in `results/`.
+2. Every run saves its config, seed, git commit, build flags, machine info and raw per-operation latencies.
+3. Inline and background call the same repair functions, and inserts are the same in every version.
+4. Searches never write to the graph. A deleted node is left out of results at once but is still used for routing until repair bypasses it. Inserts never pick a deleted node as a neighbor.
+5. Recall is 10-recall@10 against brute force over the vectors that are live at that moment.
+6. No Python in the timed path.
+7. The slot of a deleted node is not reused.
+
 ## 1. Data layout
 
 One `Index` object owns fixed-capacity arrays. Capacity is set at construction (initial points plus every insert in the trace), so arrays never move and no global lock is needed.
@@ -106,7 +118,7 @@ Signal (the same one as the in-degree trigger): `risk(d) = min_{w ∈ N_out(d), 
 
 Default `τ_risk = R/8` (CONDA §3.2.2). The intuition: when every out-neighbor of `d` keeps a healthy number of live in-edges, `d`'s removal only costs its in-neighbors a link, which SALC restores cheaply; when some out-neighbor is close to becoming an antihub, it needs new in-edges, which only Wolverine++ adds. Thresholds are config values, and RQ5 sweeps them.
 
-Under the plan's version table, `inline` is "Wolverine-style". For RQ1 both `inline` and `background` use the same policy (CLAUDE.md), so the default RQ1 config sets `routed` for both, and a second config sets `careful_only` for both to match the plan's table literally [ADR-004].
+Under the plan's version table, `inline` is "Wolverine-style". For RQ1 both `inline` and `background` use the same policy, so the default RQ1 config sets `routed` for both, and a second config sets `careful_only` for both to match the plan's table literally [ADR-004].
 
 ## 9. Versions (one config switch: `version`)
 
